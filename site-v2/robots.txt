@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /lp/
 
-Sitemap: https://www.example.com/sitemap.xml
+Sitemap: https://tagthosegtm.vercel.app/sitemap.xml
