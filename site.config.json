@@ -1,0 +1,86 @@
+{
+  "$comment": "Business + integration config for the Tagthose GTM site. Edit here, then run `python3 build.py`. Any key can be overridden at build time by an environment variable of the same name (string values; JSON for objects/arrays). Values left null or \"\" switch the related UI off rather than showing a placeholder. Keys marked TODO in README must be filled by the business.",
+
+  "MIN_COMPANY_SIZE": 50,
+  "COMPANY_SIZE_BANDS": [
+    { "label": "1–10 employees", "max": 10 },
+    { "label": "11–49 employees", "max": 49 },
+    { "label": "50–200 employees", "max": 200 },
+    { "label": "201–500 employees", "max": 500 },
+    { "label": "501–1,000 employees", "max": 1000 },
+    { "label": "1,000+ employees", "max": 1000000 }
+  ],
+
+  "HERO_H1_VARIANTS": {
+    "a": "Qualified meetings in your CRM, without hiring more SDRs.",
+    "b": "An outbound system that books meetings, not just sends emails.",
+    "c": "More qualified meetings. No extra SDR headcount."
+  },
+  "HERO_H1_DEFAULT": "a",
+  "HERO_AB_RANDOM": false,
+
+  "LIVE_IN_WEEKS": null,
+  "RESPONSE_TIME": null,
+  "AUDIT_MINUTES": 20,
+  "TEARDOWN_TURNAROUND": "48 hours",
+
+  "TIMELINE": [
+    { "when": "Week 1–2", "title": "Targeting", "items": ["ICP document agreed with your sales lead", "Tiered account list with verified contacts"] },
+    { "when": "Week 3–4", "title": "Infrastructure", "items": ["Separate sending domains and mailboxes", "SPF, DKIM and DMARC configured", "Inbox warm-up started and monitored"] },
+    { "when": "Month 2+", "title": "Live and routed", "items": ["Sequences live on approved channels", "Replies classified and routed to your reps", "Meetings and activity synced to your CRM"] },
+    { "when": "Ongoing", "title": "Report and improve", "items": ["Weekly reporting on replies and meetings", "Targeting and messaging iterated from results"] }
+  ],
+
+  "PRICING_PUBLIC": false,
+  "ENGAGEMENTS": [
+    { "name": "Single module", "from": null, "for": "You have outbound running and one part is leaking.", "includes": ["One module, e.g. deliverability fix or reply routing", "Documentation and handover", "Fixed scope agreed upfront"] },
+    { "name": "Build only", "from": null, "for": "You want the system built and handed to your team.", "includes": ["ICP, data and account list", "Sending infrastructure and warm-up", "Sequences, reply routing and CRM sync", "Handover and training"] },
+    { "name": "Build + run", "from": null, "for": "You want the system built and operated for you.", "includes": ["Everything in Build only", "We run sequences and reply triage", "Weekly reporting and iteration"], "featured": true }
+  ],
+
+  "BOOKING_URL": "",
+  "FORM_ENDPOINT": "",
+  "CAPI_ENDPOINT": "/api/meta-capi",
+  "CONTACT_EMAIL": "",
+  "LINKEDIN_COMPANY_URL": "",
+
+  "GTM_ID": "",
+  "GA4_ID": "",
+  "GOOGLE_ADS_ID": "",
+  "GOOGLE_ADS_LEAD_LABEL": "",
+  "GOOGLE_ADS_BOOKING_LABEL": "",
+  "META_PIXEL_ID": "",
+  "LINKEDIN_PARTNER_ID": "",
+
+  "HOW_IT_WORKS_VIDEO_URL": "",
+  "WALKTHROUGH_VIDEO_URL": "",
+  "LOW_FIT_RESOURCE_URL": "",
+  "LOW_FIT_RESOURCE_LABEL": "",
+
+  "LP_HEADLINES": {
+    "pipeline-audit": {
+      "default": "Free outbound teardown: find out where your meetings are leaking.",
+      "variants": {
+        "replies": "Positive replies sitting unanswered? Get a free outbound teardown.",
+        "domains": "Worried about your sending domains? Get a free outbound teardown.",
+        "meetings": "Sending plenty, booking little? Get a free outbound teardown."
+      }
+    },
+    "cold-email-deliverability": {
+      "default": "Cold email deliverability, set up properly.",
+      "variants": {
+        "infrastructure": "Cold email infrastructure setup, done for you.",
+        "warmup": "Email warm-up and sending domains, managed for you.",
+        "spam": "Cold emails landing in spam? Fix the infrastructure."
+      }
+    },
+    "ai-sdr-alternative": {
+      "default": "An AI SDR alternative you actually own.",
+      "variants": {
+        "agency": "An outbound lead generation agency alternative you own.",
+        "appointment": "Appointment setting without renting someone else's system.",
+        "ai-sdr": "Before you buy an AI SDR seat, own the whole system."
+      }
+    }
+  }
+}
