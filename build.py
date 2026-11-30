@@ -716,7 +716,7 @@ def build_service(s):
   <h2 class="h3 center" id="rel-h">Related services</h2>
   <ul class="svc-grid two">{rel}</ul>
 </div></section>
-{booking_section("svc-form", lead=f"Start with an audit. We'll look at your {s['short'].lower()} set-up alongside the rest of your outbound.")}'''
+{booking_section("svc-form", lead=f"Start with an audit. We'll look at your {s['short']} set-up alongside the rest of your outbound.")}'''
     service_ld = {"@context": "https://schema.org", "@type": "Service", "name": s["name"], "serviceType": s["keyword"],
                   "description": s["desc"], "url": url("/services/" + s["slug"]),
                   "provider": {"@id": url("/#organization")}, "areaServed": "Worldwide"}
