@@ -18,9 +18,9 @@
   ],
 
   "HERO_H1_VARIANTS": {
-    "a": "Extra SQL pipeline for your AEs. Zero brand exposure or SDR headcount.",
-    "b": "Scale AE pipeline without touching your domain, brand name, or CRM.",
-    "c": "More Sales Qualified Leads for your AEs, without hiring more SDRs."
+    "a": "Pipeline for Your AEs. Without Your Brand, Domain or CRM.",
+    "b": "More Qualified Pipeline for Enterprise Sales Teams. Without More SDR Headcount.",
+    "c": "Scale Your Outbound Pipeline Without Exposing Your Brand or Internal Systems."
   },
   "HERO_H1_DEFAULT": "a",
   "HERO_AB_RANDOM": false,
@@ -32,38 +32,38 @@
 
   "TIMELINE": [
     {
-      "when": "Phase 1 · Alignment",
-      "title": "ICP & SQL criteria",
+      "when": "Phase 1 · Research",
+      "title": "ICP & signal mapping",
       "items": [
-        "ICP and exclusion rules agreed (no CRM access needed)",
-        "External market mapping against your target segments",
-        "SQL handoff criteria signed off with sales leadership"
+        "Target industries, company size, and decision-makers mapped",
+        "ICP-relevant buying signals configured (expansion, hiring, leadership)",
+        "Exclusion rules agreed alongside your existing SDR team"
       ]
     },
     {
       "when": "Phase 2 · Insulation",
       "title": "Neutral brand & domains",
       "items": [
-        "Separate operating entity and outbound domains configured",
-        "Authentication and domain readiness verified",
+        "Separate operating entity and outreach domains configured",
+        "Zero access to your CRM, primary domain, or internal data",
         "LinkedIn and email messaging approved before launch"
       ]
     },
     {
-      "when": "Phase 3 · Live SQL Flow",
-      "title": "Outbound & qualification",
+      "when": "Phase 3 · Execution",
+      "title": "LinkedIn + email outbound",
       "items": [
-        "LinkedIn and email outbound live under a neutral brand",
-        "Every positive response screened by a person for SQL fit",
-        "Qualified leads handed directly to your AEs"
+        "Targeted LinkedIn and email outreach live under a neutral brand",
+        "Prospects evaluated against agreed ICP criteria for genuine opportunities",
+        "Qualified SQLs passed directly to your AEs to call, book, and close"
       ]
     },
     {
       "when": "Phase 4 · Ongoing",
-      "title": "Report & refine",
+      "title": "SQL reporting & tuning",
       "items": [
-        "Weekly SQL reporting by segment and channel",
-        "Targeting and messaging tuned from AE feedback"
+        "Weekly SQL reporting by segment and buying signal",
+        "Targeting and messaging tuned from AE conversation feedback"
       ]
     }
   ],
@@ -71,13 +71,13 @@
   "PRICING_PUBLIC": false,
   "ENGAGEMENTS": [
     {
-      "name": "LinkedIn + Email SQL Pipeline",
+      "name": "LinkedIn + Email Outbound",
       "from": null,
-      "for": "Our core engagement: standalone LinkedIn and email outbound operated under a separate, neutral brand.",
+      "for": "Our primary offer: standalone LinkedIn and email outbound operated under a separate, neutral brand.",
       "includes": [
-        "External ICP research and contact verification (zero CRM or internal data access)",
-        "Separate neutral brand identity and isolated outbound domains",
-        "Human-vetted SQL qualification before handoff",
+        "ICP & account research + signal-based prospecting (zero CRM access)",
+        "Separate neutral brand identity and separate outreach domains",
+        "Lead qualification focused strictly on Sales Qualified Leads (SQLs)",
         "Direct handoff to your AEs to call, book, and close"
       ],
       "featured": true

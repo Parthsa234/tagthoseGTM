@@ -193,13 +193,12 @@
     var labels = { q: "Queued", r: "Running", d: "Complete" };
     var logEl = $("#os-log");
     var logs = [
-      "Mapping target accounts externally",
-      "Provisioning separate neutral brand and domains",
-      "Running LinkedIn outbound outside corporate profiles",
-      "Running isolated email outbound",
-      "Screening positive replies for SQL qualification",
-      "Handing qualified SQLs directly to your AEs",
-      "Cycle complete · SQL feedback applied to targeting"
+      "Researching target industries, size, and decision-makers",
+      "Detecting ICP-relevant expansion, hiring & leadership signals",
+      "Running LinkedIn + email outreach under a separate neutral brand",
+      "Qualifying genuine opportunities against agreed ICP criteria",
+      "Passing Qualified SQLs directly to your AEs to call, book & close",
+      "Cycle complete · AE feedback applied to ICP & signals"
     ];
     var idx = reduce ? stages.length - 1 : 0;
     var paint = function () {
@@ -332,7 +331,7 @@
       var res = CFG.LOW_FIT_RESOURCE_URL
         ? ' Meanwhile, <a href="' + encodeURI(CFG.LOW_FIT_RESOURCE_URL) + '" target="_blank" rel="noopener">' + (CFG.LOW_FIT_RESOURCE_LABEL || "here's a resource to get started") + "</a>."
         : "";
-      sub.innerHTML = "Our system is built for teams with " + (CFG.MIN_COMPANY_SIZE || 50) + "+ employees, so a full audit may not be the best use of your time yet. We'll reply by email with honest next steps." + res;
+      sub.innerHTML = "Our system is built for teams with " + (CFG.MIN_COMPANY_SIZE || 100) + "+ employees, so a full audit may not be the best use of your time yet. We'll reply by email with honest next steps." + res;
       embed.remove();
       wrap.focus();
       return;
