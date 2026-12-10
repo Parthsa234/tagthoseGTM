@@ -1,0 +1,42 @@
+{
+  "$comment": "Single source of truth for ALL proof on the site. Only add real, approved items (written client permission for names/logos/quotes; metrics you can evidence). Every component that reads this renders NOTHING when its data is empty. After editing, run `python3 build.py`. The *_example keys show the expected shape and are ignored by the build.",
+
+  "logos": [],
+  "logos_example": [
+    { "name": "TODO Client name", "src": "/assets/img/logos/client.svg", "width": 120, "height": 32 }
+  ],
+
+  "metrics": [],
+  "metrics_example": [
+    { "value": "TODO e.g. 38", "label": "TODO e.g. qualified meetings in the first 90 days", "source": "TODO which client / period, for internal audit" }
+  ],
+
+  "testimonials": [],
+  "testimonials_example": [
+    { "quote": "TODO approved quote", "name": "TODO", "role": "TODO e.g. VP Sales", "company": "TODO", "photo": "/assets/img/people/name.jpg" }
+  ],
+
+  "case_studies": [],
+  "case_studies_example": [
+    {
+      "client": "TODO (or anonymised descriptor, e.g. 'Series B HR-tech SaaS')",
+      "industry": "TODO",
+      "challenge": "TODO one sentence",
+      "built": ["TODO module delivered", "TODO module delivered"],
+      "results": [{ "value": "TODO", "label": "TODO" }],
+      "quote": "TODO optional approved quote",
+      "approved": true
+    }
+  ],
+
+  "founder": {
+    "name": "Puneesh",
+    "role": "Founder, Tagthose GTM",
+    "why": "",
+    "note": "",
+    "photo": "",
+    "photo_alt": "",
+    "linkedin": "",
+    "$todo": "why = one line 'why I started Tagthose' (About page). note = 2-line note for the homepage Results block. photo = /assets/img/founder.jpg (square, >=400px) + photo_alt. linkedin = full profile URL."
+  }
+}

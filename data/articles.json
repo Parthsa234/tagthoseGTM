@@ -1,0 +1,13 @@
+{
+  "$comment": "Insights articles. Only published, real articles go in `articles`. Insights stays out of nav/footer and is noindex until there are at least 3. Each article renders to /insights/<slug> with Article JSON-LD and an inline CTA. `body_html` is trusted HTML you write (h2/h3/p/ul/blockquote).",
+  "articles": [],
+  "article_example": {
+    "slug": "protecting-your-primary-domain",
+    "title": "TODO title (<=60 chars)",
+    "description": "TODO meta description (<=155 chars)",
+    "category": "Deliverability",
+    "author": "Puneesh",
+    "date": "2026-12-01",
+    "body_html": "<p>TODO</p><h2>TODO</h2><p>TODO</p>"
+  }
+}
