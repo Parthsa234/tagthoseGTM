@@ -13,7 +13,7 @@
 
   "testimonials": [],
   "testimonials_example": [
-    { "quote": "TODO approved quote", "name": "TODO", "role": "TODO e.g. VP Sales", "company": "TODO", "photo": "/assets/img/people/name.jpg" }
+    { "quote": "TODO approved quote", "name": "TODO", "role": "TODO e.g. VP Sales", "company": "TODO", "photo": "/assets/img/people/name.jpg", "video_url": "", "video_poster": "" }
   ],
 
   "case_studies": [],

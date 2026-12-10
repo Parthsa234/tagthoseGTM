@@ -1,20 +1,26 @@
 {
-  "$comment": "Business + integration config for the Tagthose GTM site. Edit here, then run `python3 build.py`. Any key can be overridden at build time by an environment variable of the same name (string values; JSON for objects/arrays). Values left null or \"\" switch the related UI off rather than showing a placeholder. Keys marked TODO in README must be filled by the business.",
+  "$comment": "Business + integration config for the Tagthose GTM site. Edit here, then run `python build.py`. Any key can be overridden at build time by an environment variable of the same name (string values; JSON for objects/arrays). Values left null or \"\" switch the related UI off rather than showing a placeholder.",
 
-  "MIN_COMPANY_SIZE": 50,
+  "MIN_COMPANY_SIZE": 100,
   "COMPANY_SIZE_BANDS": [
-    { "label": "1–10 employees", "max": 10 },
-    { "label": "11–49 employees", "max": 49 },
-    { "label": "50–200 employees", "max": 200 },
-    { "label": "201–500 employees", "max": 500 },
+    { "label": "Under 100 employees", "max": 99 },
+    { "label": "100–250 employees", "max": 250 },
+    { "label": "251–500 employees", "max": 500 },
     { "label": "501–1,000 employees", "max": 1000 },
-    { "label": "1,000+ employees", "max": 1000000 }
+    { "label": "1,001–2,000 employees", "max": 2000 },
+    { "label": "2,000+ employees", "max": 1000000 }
+  ],
+  "SDR_TEAM_BANDS": [
+    "No SDRs yet",
+    "1–4 SDRs",
+    "5–10 SDRs",
+    "11+ SDRs"
   ],
 
   "HERO_H1_VARIANTS": {
-    "a": "Qualified meetings in your CRM, without hiring more SDRs.",
-    "b": "An outbound system that books meetings, not just sends emails.",
-    "c": "More qualified meetings. No extra SDR headcount."
+    "a": "Pipeline for Your AEs. Without Your Brand, Domain or CRM.",
+    "b": "More Qualified Pipeline for Enterprise Sales Teams. Without More SDR Headcount.",
+    "c": "Scale Your Outbound Pipeline Without Exposing Your Brand or Internal Systems."
   },
   "HERO_H1_DEFAULT": "a",
   "HERO_AB_RANDOM": false,
@@ -25,17 +31,57 @@
   "TEARDOWN_TURNAROUND": "48 hours",
 
   "TIMELINE": [
-    { "when": "Week 1–2", "title": "Targeting", "items": ["ICP document agreed with your sales lead", "Tiered account list with verified contacts"] },
-    { "when": "Week 3–4", "title": "Infrastructure", "items": ["Separate sending domains and mailboxes", "SPF, DKIM and DMARC configured", "Inbox warm-up started and monitored"] },
-    { "when": "Month 2+", "title": "Live and routed", "items": ["Sequences live on approved channels", "Replies classified and routed to your reps", "Meetings and activity synced to your CRM"] },
-    { "when": "Ongoing", "title": "Report and improve", "items": ["Weekly reporting on replies and meetings", "Targeting and messaging iterated from results"] }
+    {
+      "when": "Phase 1 · Research",
+      "title": "ICP & signal mapping",
+      "items": [
+        "Target industries, company size, and decision-makers mapped",
+        "ICP-relevant buying signals configured (expansion, hiring, leadership)",
+        "Exclusion rules agreed alongside your existing SDR team"
+      ]
+    },
+    {
+      "when": "Phase 2 · Insulation",
+      "title": "Neutral brand & domains",
+      "items": [
+        "Separate operating entity and outreach domains configured",
+        "Zero access to your CRM, primary domain, or internal data",
+        "LinkedIn and email messaging approved before launch"
+      ]
+    },
+    {
+      "when": "Phase 3 · Execution",
+      "title": "LinkedIn + email outbound",
+      "items": [
+        "Targeted LinkedIn and email outreach live under a neutral brand",
+        "Prospects evaluated against agreed ICP criteria for genuine opportunities",
+        "Qualified SQLs passed directly to your AEs to call, book, and close"
+      ]
+    },
+    {
+      "when": "Phase 4 · Ongoing",
+      "title": "SQL reporting & tuning",
+      "items": [
+        "Weekly SQL reporting by segment and buying signal",
+        "Targeting and messaging tuned from AE conversation feedback"
+      ]
+    }
   ],
 
   "PRICING_PUBLIC": false,
   "ENGAGEMENTS": [
-    { "name": "Single module", "from": null, "for": "You have outbound running and one part is leaking.", "includes": ["One module, e.g. deliverability fix or reply routing", "Documentation and handover", "Fixed scope agreed upfront"] },
-    { "name": "Build only", "from": null, "for": "You want the system built and handed to your team.", "includes": ["ICP, data and account list", "Sending infrastructure and warm-up", "Sequences, reply routing and CRM sync", "Handover and training"] },
-    { "name": "Build + run", "from": null, "for": "You want the system built and operated for you.", "includes": ["Everything in Build only", "We run sequences and reply triage", "Weekly reporting and iteration"], "featured": true }
+    {
+      "name": "LinkedIn + Email Outbound",
+      "from": null,
+      "for": "Our primary offer: standalone LinkedIn and email outbound operated under a separate, neutral brand.",
+      "includes": [
+        "ICP & account research + signal-based prospecting (zero CRM access)",
+        "Separate neutral brand identity and separate outreach domains",
+        "Lead qualification focused strictly on Sales Qualified Leads (SQLs)",
+        "Direct handoff to your AEs to call, book, and close"
+      ],
+      "featured": true
+    }
   ],
 
   "BOOKING_URL": "",
@@ -59,27 +105,27 @@
 
   "LP_HEADLINES": {
     "pipeline-audit": {
-      "default": "Free outbound teardown: find out where your meetings are leaking.",
+      "default": "Free pipeline audit: add SQLs for your AEs without brand exposure.",
       "variants": {
-        "replies": "Positive replies sitting unanswered? Get a free outbound teardown.",
-        "domains": "Worried about your sending domains? Get a free outbound teardown.",
-        "meetings": "Sending plenty, booking little? Get a free outbound teardown."
+        "replies": "AEs need more SQLs? Audit how insulated outbound fits your team.",
+        "domains": "Want incremental pipeline without risking your main domain?",
+        "meetings": "More SQLs for your AEs without adding SDR headcount."
       }
     },
     "cold-email-deliverability": {
-      "default": "Cold email deliverability, set up properly.",
+      "default": "Email outbound under a separate, neutral brand and domain setup.",
       "variants": {
-        "infrastructure": "Cold email infrastructure setup, done for you.",
-        "warmup": "Email warm-up and sending domains, managed for you.",
-        "spam": "Cold emails landing in spam? Fix the infrastructure."
+        "infrastructure": "Isolated email outbound without touching your primary domain.",
+        "warmup": "Brand-insulated email outbound that delivers SQLs to your AEs.",
+        "spam": "Keep your primary domain clean while scaling outbound SQLs."
       }
     },
     "ai-sdr-alternative": {
-      "default": "An AI SDR alternative you actually own.",
+      "default": "Incremental SQL pipeline for your AEs—without more SDR headcount.",
       "variants": {
-        "agency": "An outbound lead generation agency alternative you own.",
-        "appointment": "Appointment setting without renting someone else's system.",
-        "ai-sdr": "Before you buy an AI SDR seat, own the whole system."
+        "agency": "Outbound SQLs under a neutral brand, with zero CRM access.",
+        "appointment": "Qualified leads handed straight to your AEs to call and close.",
+        "ai-sdr": "Add AE pipeline alongside your SDR team without brand risk."
       }
     }
   }

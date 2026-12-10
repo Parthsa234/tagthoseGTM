@@ -19,7 +19,7 @@ h1{font:800 68px/1.04 H;letter-spacing:-.03em;max-width:980px;position:relative}
   const p = await b.newPage({ viewport: { width: 1200, height: 630 } });
   fs.mkdirSync(path.join(out, 'og'), { recursive: true });
   for (const [slug, title] of Object.entries(man)) {
-    await p.setContent(`<style>${css}</style><div class="brand">${MARK}tagthose<small>GTM</small></div><h1>${esc(title)}</h1><div class="foot"><span>Outbound systems that book qualified meetings</span><span class="pill">Book a pipeline audit</span></div>`);
+    await p.setContent(`<style>${css}</style><div class="brand">${MARK}tagthose<small>GTM</small></div><h1>${esc(title)}</h1><div class="foot"><span>Brand-insulated LinkedIn &amp; email SQL pipeline</span><span class="pill">Book a 20-min audit</span></div>`);
     await p.screenshot({ path: path.join(out, 'og', slug + '.png') });
   }
   const l = await b.newPage({ viewport: { width: 512, height: 512 } });

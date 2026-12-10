@@ -118,6 +118,7 @@
   if (menuBtn && header) {
     var closeMenu = function () {
       header.classList.remove("menu-open");
+      document.body.classList.remove("menu-open");
       menuBtn.setAttribute("aria-expanded", "false");
       menuBtn.setAttribute("aria-label", "Open menu");
       document.body.style.overflow = "";
@@ -125,6 +126,7 @@
     menuBtn.addEventListener("click", function () {
       var open = !header.classList.contains("menu-open");
       header.classList.toggle("menu-open", open);
+      document.body.classList.toggle("menu-open", open);
       menuBtn.setAttribute("aria-expanded", String(open));
       menuBtn.setAttribute("aria-label", open ? "Close menu" : "Open menu");
       document.body.style.overflow = open ? "hidden" : "";
@@ -135,14 +137,19 @@
   }
   $$(".has-dd").forEach(function (li) {
     var btn = $(".dd-btn", li);
-    var set = function (open) { btn.setAttribute("aria-expanded", String(open)); li.classList.toggle("open", open); };
-    btn.addEventListener("click", function () { set(btn.getAttribute("aria-expanded") !== "true"); });
+    var pinned = false;
+    var set = function (open) { btn.setAttribute("aria-expanded", String(open)); li.classList.toggle("open", open); if (!open) pinned = false; };
+    btn.addEventListener("click", function () {
+      var next = btn.getAttribute("aria-expanded") !== "true";
+      pinned = next;
+      set(next);
+    });
     li.addEventListener("keydown", function (ev) { if (ev.key === "Escape") { set(false); btn.focus(); } });
     li.addEventListener("focusout", function (ev) { if (!li.contains(ev.relatedTarget)) set(false); });
     document.addEventListener("click", function (ev) { if (!li.contains(ev.target)) set(false); });
     if (window.matchMedia("(hover: hover)").matches) {
       li.addEventListener("mouseenter", function () { set(true); });
-      li.addEventListener("mouseleave", function () { set(false); });
+      li.addEventListener("mouseleave", function () { if (!pinned) set(false); });
     }
   });
   function onScrollHeader() { if (header) header.classList.toggle("scrolled", window.scrollY > 16); }
@@ -185,8 +192,14 @@
   if (stages.length) {
     var labels = { q: "Queued", r: "Running", d: "Complete" };
     var logEl = $("#os-log");
-    var logs = ["Matching accounts against ICP criteria", "Verifying contacts before activation", "Sending from warmed, authenticated domains",
-      "Classifying reply intent", "Routing conversation to the owning rep", "Meeting logged to CRM", "Cycle complete · results fed back into targeting"];
+    var logs = [
+      "Researching target industries, size, and decision-makers",
+      "Detecting ICP-relevant expansion, hiring & leadership signals",
+      "Running LinkedIn + email outreach under a separate neutral brand",
+      "Qualifying genuine opportunities against agreed ICP criteria",
+      "Passing Qualified SQLs directly to your AEs to call, book & close",
+      "Cycle complete · AE feedback applied to ICP & signals"
+    ];
     var idx = reduce ? stages.length - 1 : 0;
     var paint = function () {
       stages.forEach(function (s, i) {
@@ -267,7 +280,7 @@
     var heroOut = !hero, formIn = false;
     var upd = function () { sticky.classList.toggle("show", heroOut && !formIn); };
     if (hero) new IntersectionObserver(function (en) { heroOut = !en[0].isIntersecting; upd(); }).observe(hero);
-    var forms = $$("#book, .lead-form, .booking");
+    var forms = $$("#book, .lead-form, .booking, .site-footer");
     var visible = new Set();
     var fo = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) { if (en.isIntersecting) visible.add(en.target); else visible.delete(en.target); });
@@ -318,7 +331,7 @@
       var res = CFG.LOW_FIT_RESOURCE_URL
         ? ' Meanwhile, <a href="' + encodeURI(CFG.LOW_FIT_RESOURCE_URL) + '" target="_blank" rel="noopener">' + (CFG.LOW_FIT_RESOURCE_LABEL || "here's a resource to get started") + "</a>."
         : "";
-      sub.innerHTML = "Our system is built for teams with " + (CFG.MIN_COMPANY_SIZE || 50) + "+ employees, so a full audit may not be the best use of your time yet. We'll reply by email with honest next steps." + res;
+      sub.innerHTML = "Our system is built for teams with " + (CFG.MIN_COMPANY_SIZE || 100) + "+ employees, so a full audit may not be the best use of your time yet. We'll reply by email with honest next steps." + res;
       embed.remove();
       wrap.focus();
       return;
@@ -440,7 +453,7 @@
       var goalEl = $("input[name=goal]:checked", form);
       var lead = {
         email: val("email"), website: val("website"), name: val("name"), role: val("role"), company_size: val("size"),
-        goal: goalEl ? goalEl.value : "", context: val("context"), lowfit: lowfit,
+        sdr_team: val("sdr_team"), goal: goalEl ? goalEl.value : "", context: val("context"), lowfit: lowfit,
         fit: lowfit ? "below_min_size" : "ok", form_id: fid, page: location.pathname, event_id: eventId,
         submitted_at: new Date().toISOString()
       };

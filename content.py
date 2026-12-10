@@ -4,6 +4,8 @@ Rules for editing this file:
   * Never add proof here (client names, logos, metrics, quotes). Proof lives in data/proof.json.
   * An FAQ answer set to None is an unknown business fact (TODO). It is omitted from the page and
     from FAQPage JSON-LD until it is filled in, so nothing unverified is published.
+  * Never mention sending volume, emails/day, mailbox counts, or daily outreach limits.
+  * Never mention shadow profiles, legal immunity, or absolute anonymity guarantees.
 """
 
 # ---------------------------------------------------------------- icons (Lucide paths, ISC licence)
@@ -43,205 +45,328 @@ ICONS = {
     "clock": '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
 }
 
-POSITIONING = "We build and run the outbound system that books qualified meetings into your CRM, without adding SDR headcount."
+POSITIONING = (
+    "Tagthose GTM builds additional outbound pipeline for established B2B sales teams through LinkedIn and email outreach—operating independently from your primary brand, domain, CRM, and internal data, with qualified leads passed directly to your AEs."
+)
 
-PRIMARY_CTA = "Book a pipeline audit"
-SECONDARY_CTA = "See how it works"
+PRIMARY_CTA = "Book a 20-min pipeline audit"
+SECONDARY_CTA = "See how brand insulation works"
 
-# Three factual operating promises shown when proof.json has no logos/metrics.
+# Mandatory three hero value propositions.
 PROMISES = [
-    ("server", "Separate sending domains", "Your main domain is never used for cold outreach."),
-    ("eye", "Every reply reviewed", "Replies are checked before they reach your reps."),
-    ("key", "You own everything", "The domains, data and workflows stay yours."),
+    ("lock", "No CRM or internal data access required", "Outreach operates independently without connecting to your CRM or internal data."),
+    ("shield", "Outreach runs under a separate, neutral brand", "Never in your company's name and never from your primary corporate domain."),
+    ("users", "Qualified leads go directly to your AEs", "Your Account Executives handle calling, booking, and closing."),
 ]
 
-# ---------------------------------------------------------------- homepage: problem (keep 4 visual cards)
+# ---------------------------------------------------------------- homepage: core offer (ONLY LinkedIn + Email)
+CORE_OFFER = [
+    dict(
+        icon="linkedin",
+        name="LinkedIn Outbound",
+        outcome="Executive and buying-committee outreach run outside your corporate profiles, delivering vetted SQLs straight to your AEs.",
+        points=[
+            "Independent operating profiles aligned to your ICP",
+            "Coordinated outreach without touching your leadership accounts",
+            "Human-screened replies handed to AEs with conversation context",
+        ],
+        href="/services/omnichannel",
+    ),
+    dict(
+        icon="mail",
+        name="Email Outbound",
+        outcome="Targeted cold email run on separate, authenticated outbound domains—never from your company name or primary domain.",
+        points=[
+            "Isolated outbound domains under a neutral brand identity",
+            "Independent external contact verification (zero internal data)",
+            "Sales-qualified leads passed directly to your AEs to book and close",
+        ],
+        href="/services/outbound-infrastructure",
+    ),
+]
+
+# Secondary capabilities placed lower on homepage so they never compete with the core offer.
+ADDITIONAL_CAPABILITIES = [
+    dict(
+        icon="split",
+        name="Reply triage & routing",
+        outcome="Structured qualification workflows and fast escalation rules tailored to how your AE territories are structured.",
+        href="/services/ai-reply-routing",
+    ),
+    dict(
+        icon="workflow",
+        name="RevOps & handoff workflows",
+        outcome="Optional downstream routing, attribution, and reporting workflows—only if and when you want deeper integration.",
+        href="/services/revops-automation",
+    ),
+    dict(
+        icon="server",
+        name="Additional outbound infrastructure",
+        outcome="Dedicated market research, ICP tiering, and compliance suppression setups scoped around complex multi-region teams.",
+        href="/services/icp-intelligence",
+    ),
+]
+
+# ---------------------------------------------------------------- homepage: problem (kept focused on SQL/brand-risk bottlenecks)
 PROBLEMS = [
-    ("Your tools don't talk to each other", "CRM, sequencer, enrichment and inbox run separately, so nobody sees where meetings are lost.", "frag"),
-    ("You're emailing the wrong accounts", "Lists built on title and headcount alone burn domain reputation on accounts that will never buy.", "icp"),
-    ("Channels collide instead of compounding", "Email and LinkedIn run on separate calendars, so prospects get mixed signals or double touches.", "chan"),
-    ("Positive replies wait too long", "An interested reply left 1–3 days in a shared inbox is often a meeting you never get.", "slow"),
+    ("Hiring more SDRs is slow and expensive", "Adding headcount means months of recruiting, onboarding, and management overhead before AEs see incremental pipeline.", "frag"),
+    ("Primary-brand outbound creates risk", "Running high-frequency outreach from your corporate name and domain exposes brand equity and everyday company email.", "icp"),
+    ("Vendor tools demand CRM and data access", "Traditional agencies and platforms require security reviews, CRM credentials, and internal lists just to start.", "chan"),
+    ("Unqualified leads waste AE selling time", "Without human SQL screening, Account Executives spend hours chasing polite replies that never convert.", "slow"),
 ]
 
-# ---------------------------------------------------------------- services (6 modules -> /services/<slug>)
+# ---------------------------------------------------------------- services (/services and /services/<slug> preserved without contradictions)
 SERVICES = [
-    dict(slug="icp-intelligence", icon="target", viz="fit", short="ICP Intelligence",
-         name="ICP Intelligence & Account Targeting",
-         outcome="Know exactly which accounts to contact, and why, before a single email goes out.",
-         title="ICP Definition & B2B Account Targeting | Tagthose",
-         desc="We define your ICP with your sales team and build a tiered, scored account list from firmographic, technographic and intent signals.",
+    dict(slug="omnichannel", icon="linkedin", viz="omni", short="LinkedIn Outbound",
+         name="LinkedIn & Multi-Channel Outbound",
+         outcome="Reach B2B buying committees on LinkedIn and email under a separate, neutral brand.",
+         title="LinkedIn & Email Outbound for B2B | Tagthose GTM",
+         desc="Coordinated LinkedIn and email outbound under a separate, neutral brand delivering Sales Qualified Leads directly to your AEs.",
+         keyword="B2B LinkedIn outbound",
+         problem="Running cold LinkedIn outreach from corporate or executive profiles exposes your brand and competes with your internal SDR team.",
+         build=["Independent outreach run under a neutral operating brand", "Coordinated LinkedIn and email sequences aligned to your ICP", "Human screening for SQL fit before any handoff", "Direct handoff to your Account Executives to call, book, and close"],
+         deliverables=["Agreed ICP and territory exclusion rules", "Managed LinkedIn and email outbound execution", "Human-qualified SQLs routed with context", "Weekly SQL performance reporting"],
+         faq=[("Do you use our executives' LinkedIn profiles?", "No. Outreach operates through separate, neutral profiles and infrastructure—never in your company name or from your leadership accounts."),
+              ("Do you book the meetings or do our AEs?", "We qualify the lead and hand the SQL directly to your AEs with full context so your AEs call, book, and run the sales conversation."),
+              ("Will this clash with our SDR team?", "No. We align on segment and account exclusions upfront so your 5–10 SDRs keep their accounts while we add an incremental SQL stream.")],
+         related=["outbound-infrastructure", "icp-intelligence"]),
+    dict(slug="outbound-infrastructure", icon="server", viz="infra", short="Email Outbound",
+         name="Isolated Cold Email Outbound",
+         outcome="Email outbound operated on separate, neutral domains—never touching your primary domain.",
+         title="Isolated Cold Email Outbound | Tagthose GTM",
+         desc="Cold email outbound operated under a separate neutral brand and isolated domains so your primary corporate domain stays untouched.",
+         keyword="cold email outbound infrastructure",
+         problem="Cold email sent from your company name or primary domain risks corporate deliverability and exposes your brand to cold prospects.",
+         build=["Separate operating entity and isolated outbound domains", "SPF, DKIM, and DMARC authentication across all sending domains", "Continuous domain health monitoring and gradual warm-up", "Neutral-brand messaging approved with your team before launch"],
+         deliverables=["Dedicated isolated outbound infrastructure", "Authenticated sending domains under neutral brand", "Human-screened positive replies", "Direct SQL handoff to your AEs"],
+         faq=[("Will this affect our main company domain?", "No. Your primary corporate domain and everyday company email are never used for cold outbound."),
+              ("Do you register domains in our company name?", "No. Domains and infrastructure operate under a separate, neutral brand structure so your company name is not exposed during initial outreach."),
+              ("Do you need access to our internal email servers?", "No. The entire outbound setup runs independently of your internal IT and email stack.")],
+         related=["omnichannel", "ai-reply-routing"]),
+    dict(slug="icp-intelligence", icon="target", viz="fit", short="ICP & Market Mapping",
+         name="External ICP & Market Mapping",
+         outcome="Identify high-fit target accounts externally—with zero CRM or internal data access.",
+         title="External ICP & B2B Account Mapping | Tagthose GTM",
+         desc="We define your ICP with your sales leadership and map target accounts externally without touching your CRM or internal data.",
          keyword="B2B account targeting",
-         problem="Most outbound lists are built from job titles and headcount filters. The result: high activity, low reply quality, and domains burned on accounts that were never going to buy.",
-         build=["ICP definition workshop with your sales lead and leadership", "Tiered account scoring you can inspect and adjust", "Signal monitoring: hiring, funding, tech changes and other triggers", "Exclusion lists for customers, partners and open opportunities"],
-         deliverables=["Written ICP document with tier definitions", "Scored, tiered account list", "Exclusion and suppression lists", "Signal sources documented for your team"],
-         faq=[("Do you use our CRM data to define the ICP?", "Yes, where you give us access. Closed-won and closed-lost history is the most reliable starting point, and we combine it with your sales team's judgement in the workshop."),
-              ("Can we change the tiers later?", "Yes. The scoring model is documented and adjustable, and we revisit it as reply and meeting data comes in."),
-              ("Is this useful if we already have a list?", "Usually. We score your existing list against the ICP and flag accounts to drop before they cost you sending reputation.")],
-         related=["data-enrichment", "outbound-infrastructure"]),
-    dict(slug="outbound-infrastructure", icon="server", viz="infra", short="Outbound Infrastructure",
-         name="Cold Email Infrastructure & Deliverability",
-         outcome="Land in the inbox on separate, authenticated domains, without risking your main one.",
-         title="Cold Email Infrastructure Setup & Deliverability | Tagthose",
-         desc="Separate sending domains, SPF/DKIM/DMARC, mailbox warm-up and volume pacing, set up and monitored so cold email lands in the inbox.",
-         keyword="cold email infrastructure setup",
-         problem="Cold email sent from your primary domain, or from mailboxes with no authentication or warm-up, ends up in spam and can drag down the deliverability of your everyday company email.",
-         build=["Separate sending domains and mailbox architecture", "SPF, DKIM and DMARC authentication on every domain", "Inbox warm-up, volume pacing and health monitoring", "Clear, real sender identity on every message"],
-         deliverables=["Sending domains registered in your name", "Authenticated mailboxes (SPF, DKIM, DMARC)", "Warm-up schedule and sending limits", "Health monitoring and a written runbook"],
-         faq=[("Will this affect our main company domain?", "No. Cold outreach runs on separate sending domains, so your primary domain, and the email your team sends every day, is kept out of it."),
-              ("Who owns the sending domains?", "You do. Domains and mailboxes are registered to your company, so they stay with you if we stop working together."),
-              ("Do we still need warm-up if our domains are already set up?", "New or quiet mailboxes do. We check your existing set-up first and only rebuild what fails authentication or health checks.")],
+         problem="Most vendors ask for full CRM exports before they can build a target list, stalling launches in security and RevOps queues.",
+         build=["ICP calibration session with your sales leadership", "External account scoring from public firmographic and intent signals", "Clean exclusion rules so active opportunities and customers are skipped", "Territory alignment alongside your existing SDR team"],
+         deliverables=["Written ICP and SQL qualification rubric", "Externally sourced, tiered account map", "Suppression and exclusion rules", "Segment coverage plan"],
+         faq=[("Do you need access to our CRM data to define the ICP?", "No. We calibrate on your ideal buyer criteria and exclusion rules during onboarding—no CRM credentials or customer lists required."),
+              ("How do you avoid prospects our SDRs are already working?", "You can share a simple domain exclusion list or territory rules so we never overlap with your internal SDRs."),
+              ("Can we adjust target segments over time?", "Yes. We refine targeting weekly based on SQL conversion feedback from your AEs.")],
+         related=["data-enrichment", "omnichannel"]),
+    dict(slug="ai-reply-routing", icon="split", viz="route", short="Reply Triage & Routing",
+         name="Reply Triage & AE Routing",
+         outcome="Additional capability: every response screened and qualified SQLs routed to the right AE fast.",
+         title="Reply Triage & AE Routing | Tagthose GTM",
+         desc="Additional capability: responses screened by a person and Sales Qualified Leads routed directly to the right Account Executive.",
+         keyword="outbound reply routing",
+         problem="Unscreened replies flood sales reps with out-of-office noise, referrals, and unqualified questions that burn AE time.",
+         build=["Response classification: SQL Interested, Referral, Not now, OOO, Opt-out", "Human verification against agreed SQL criteria before AE handoff", "Territory or segment routing straight to your Account Executives", "Immediate opt-out suppression across every campaign"],
+         deliverables=["SQL qualification criteria agreed with sales", "Human-vetted SQL handoff summaries", "AE routing rules by territory or segment", "Global opt-out suppression"],
+         faq=[("Does automation reply to prospects without review?", "No. People screen responses for SQL fit before handing qualified leads to your AEs."),
+              ("What happens to referrals?", "Referral replies are flagged with the referred contact's details so the assigned AE can follow up cleanly."),
+              ("How are opt-outs handled?", "Opt-out requests are suppressed immediately across all active and future outbound campaigns.")],
+         related=["outbound-infrastructure", "revops-automation"]),
+    dict(slug="data-enrichment", icon="database", viz="rec", short="External Contact Verification",
+         name="External Contact Sourcing & Verification",
+         outcome="Additional capability: verified external decision-maker contacts without touching internal databases.",
+         title="External B2B Contact Verification | Tagthose GTM",
+         desc="Additional capability: multi-source external enrichment and verification so outbound reaches real decision-makers without using internal data.",
+         keyword="B2B contact verification",
+         problem="Stale contact lists cause bounces and reach wrong-fit titles, wasting cycles and hurting domain health.",
+         build=["Multi-source external contact sourcing aligned to your ICP", "Email and role verification prior to campaign launch", "Buying-committee mapping across LinkedIn and email", "Exclusion filtering against your suppression rules"],
+         deliverables=["Verified external decision-maker records", "Role and seniority validation", "Suppression filtering applied", "Weekly segment coverage visibility"],
+         faq=[("Do you use our internal prospect or customer database?", "No. We source and verify target contacts independently using external B2B data sources."),
+              ("Do you verify emails before outreach?", "Yes. Contacts that fail verification are excluded prior to outreach."),
+              ("Can you support niche enterprise buying committees?", "Yes. We map multiple relevant stakeholders across target accounts during ICP alignment.")],
+         related=["icp-intelligence", "omnichannel"]),
+    dict(slug="revops-automation", icon="workflow", viz="crm", short="RevOps & Handoff Workflows",
+         name="Optional RevOps & Handoff Workflows",
+         outcome="Additional capability: optional downstream handoff workflows once we understand your setup.",
+         title="RevOps & AE Handoff Workflows | Tagthose GTM",
+         desc="Optional additional capability: lightweight SQL handoff workflows and attribution reporting tailored to your revenue team after initial audit.",
+         keyword="AE handoff workflows",
+         problem="Once an external SQL stream scales, teams sometimes want structured routing notifications or reporting aligned to internal territories.",
+         build=["Lightweight SQL handoff formatting (email, Slack, or webhook)", "Territory and AE assignment mapping", "Weekly SQL-to-opportunity tracking templates", "Optional CRM integration only if explicitly requested later"],
+         deliverables=["Agreed AE handoff format", "Territory routing rules", "Weekly SQL pipeline summary", "Process documentation"],
+         faq=[("Is CRM access required to work with Tagthose GTM?", "No. Our core service requires zero CRM access. RevOps workflow integration is strictly an optional additional capability if you ask for it later."),
+              ("How do AEs receive SQLs without CRM access?", "Qualified leads are delivered directly to the assigned AE via your preferred handoff channel (email, Slack, or webhook) with full conversation context."),
+              ("When do you scope additional capabilities?", "Only after we understand your setup and your core LinkedIn and email SQL engine is scoped or running.")],
          related=["ai-reply-routing", "omnichannel"]),
-    dict(slug="ai-reply-routing", icon="split", viz="route", short="AI Reply Routing",
-         name="AI Reply Routing",
-         outcome="Every reply classified and the interested ones in front of the right rep, fast.",
-         title="AI Reply Routing for Outbound Sales | Tagthose",
-         desc="Replies classified as Interested, Referral, Not now or OOO, reviewed by a person and routed to the owning rep with context in your CRM.",
-         keyword="AI reply routing",
-         problem="Positive replies sit in a shared inbox next to out-of-office messages and unsubscribes. By the time someone notices, the prospect has moved on.",
-         build=["Reply categories matched to your process: Interested, Referral, Not now, OOO, Opt-out", "Routing rules by territory, segment or account owner", "Human review for edge cases and high-value accounts", "Opt-outs suppressed across every campaign"],
-         deliverables=["Reply taxonomy agreed with sales", "Routing rules live in your stack", "Human review queue", "Suppression list synced across channels"],
-         faq=[("Does AI reply to prospects on our behalf?", "No. AI classifies and routes replies. People review them, and your reps own the conversation."),
-              ("What happens to referrals?", "Referral replies are routed with the referred contact's details so the owning rep can follow up with context."),
-              ("How are unsubscribes handled?", "Opt-out replies are suppressed across all channels and future campaigns.")],
-         related=["revops-automation", "outbound-infrastructure"]),
-    dict(slug="omnichannel", icon="share", viz="omni", short="Omnichannel Outreach",
-         name="Omnichannel Outreach Orchestration",
-         outcome="Email and LinkedIn touchpoints that build on each other instead of colliding.",
-         title="Omnichannel Outbound: Email + LinkedIn | Tagthose",
-         desc="Coordinated email and LinkedIn sequences with shared timing, consistent messaging and every touch written back to your CRM.",
-         keyword="omnichannel outbound",
-         problem="When email and LinkedIn are run by different people or tools, prospects get mixed messages, duplicate touches, or nothing at the right moment.",
-         build=["Channel sequencing based on prospect behaviour", "Shared timing so touchpoints don't collide", "Consistent messaging across channels", "Every touch written back to your CRM"],
-         deliverables=["Multichannel sequence map", "Live sequences on approved channels", "CRM activity sync", "Playbook for your reps"],
-         faq=[("Which channels do you run?", "Email and LinkedIn are the core. Other channels can be added where they suit your market and your team approves them."),
-              ("Do you automate LinkedIn?", "We work within each platform's terms. Where a step needs a person, it is assigned to one."),
-              ("Will our reps see the activity?", "Yes. Activity is written back to your CRM so reps see the full history before a call.")],
-         related=["ai-reply-routing", "icp-intelligence"]),
-    dict(slug="data-enrichment", icon="database", viz="rec", short="Data Enrichment",
-         name="Data Enrichment & Verification",
-         outcome="Verified contacts and useful account context, so every send is to a real person.",
-         title="B2B Data Enrichment & Email Verification | Tagthose",
-         desc="Waterfall enrichment across several sources, email and role verification before activation, and account research for relevant outreach.",
-         keyword="B2B data enrichment",
-         problem="Unverified data means bounces, wrong people and generic messages. Bounces damage sender reputation; wrong contacts waste every touch that follows.",
-         build=["Waterfall enrichment across multiple data sources", "Email and role verification before activation", "Account research summaries for relevant messaging", "Hygiene rules that keep bad records out of your CRM"],
-         deliverables=["Verified contact records", "Account research fields", "Data hygiene rules", "Enrichment workflow your team can run"],
-         faq=[("Which data providers do you use?", "We choose providers per market and confirm them with you during scoping, then combine sources so one gap doesn't leave a record empty."),
-              ("Do you verify emails before sending?", "Yes. Records that fail verification are kept out of sequences."),
-              ("Can you clean our existing CRM data?", "Yes, as part of this module: deduplication, verification and hygiene rules for new records.")],
-         related=["icp-intelligence", "revops-automation"]),
-    dict(slug="revops-automation", icon="workflow", viz="crm", short="RevOps Automation",
-         name="CRM Handoff & RevOps Automation",
-         outcome="Qualified meetings and full context land in your CRM, with reporting you can trust.",
-         title="CRM Handoff & RevOps Automation for Outbound | Tagthose",
-         desc="Lead routing, qualification criteria, CRM handoff and pipeline reporting connected into one documented process your team owns.",
-         keyword="RevOps automation",
-         problem="Even good outbound fails at the handoff: meetings booked without context, leads routed to the wrong rep, and reporting nobody trusts.",
-         build=["Lead and account routing logic", "Qualification and handoff criteria agreed with sales", "Pipeline and activity reporting", "Documentation your team can own"],
-         deliverables=["Routing and qualification rules", "CRM handoff with context fields", "Weekly pipeline report", "Process documentation"],
-         faq=[("Which CRMs do you work with?", "We design around your CRM as the system of record and confirm the specific integration during scoping, after reviewing your set-up and the access available."),
-              ("Can you fix our reporting without the rest?", "Yes. This module can be scoped on its own."),
-              ("Who maintains the workflows afterwards?", "Your team, with our documentation, or us on a Build + run engagement.")],
-         related=["ai-reply-routing", "data-enrichment"]),
 ]
 SERVICE_BY_SLUG = {s["slug"]: s for s in SERVICES}
-# old solutions.html anchors -> new service slugs (client-side redirect on /services)
-LEGACY_ANCHORS = {"icp-intelligence": "icp-intelligence", "outbound-infrastructure": "outbound-infrastructure",
-                  "ai-reply-routing": "ai-reply-routing", "omnichannel": "omnichannel",
-                  "data-enrichment": "data-enrichment", "revops": "revops-automation"}
+LEGACY_ANCHORS = {
+    "icp-intelligence": "icp-intelligence",
+    "outbound-infrastructure": "outbound-infrastructure",
+    "ai-reply-routing": "ai-reply-routing",
+    "omnichannel": "omnichannel",
+    "data-enrichment": "data-enrichment",
+    "revops": "revops-automation",
+}
 
-# ---------------------------------------------------------------- 4-step process
+# ---------------------------------------------------------------- 5-stage Enterprise GTM Strategy & Process
+ENTERPRISE_GTM_STAGES = [
+    dict(
+        stage="Stage 1",
+        icon="target",
+        title="ICP & Account Research",
+        summary="Build qualified target account lists aligned to your revenue model—with zero CRM access.",
+        points=[
+            "Identify target industries",
+            "Research company size and characteristics",
+            "Identify relevant decision-makers",
+            "Build qualified target account lists",
+        ],
+        signals=[],
+    ),
+    dict(
+        stage="Stage 2",
+        icon="trend",
+        title="Signal-Based Prospecting",
+        summary="Prioritize accounts showing timely buying signals relevant strictly to your ICP.",
+        points=[
+            "Track relevant business developments in real time",
+            "Use only signals relevant to your ICP",
+        ],
+        signals=[
+            "Company expansion",
+            "New market entry",
+            "Leadership changes",
+            "Hiring activity",
+            "New product launches",
+            "Relevant business developments",
+        ],
+    ),
+    dict(
+        stage="Stage 3",
+        icon="mail",
+        title="LinkedIn + Email Outbound",
+        summary="Execute coordinated outreach independently from your corporate brand and systems.",
+        points=[
+            "Run targeted LinkedIn and email outreach",
+            "Use separate neutral branding and separate outreach domains",
+            "Never use your primary domain or company name for outbound",
+            "No CRM or internal data access required",
+        ],
+        signals=[],
+    ),
+    dict(
+        stage="Stage 4",
+        icon="eye",
+        title="Lead Qualification",
+        summary="Evaluate responses carefully so your sales team only spends time on real opportunities.",
+        points=[
+            "Evaluate prospects against agreed ICP criteria",
+            "Identify genuine sales opportunities",
+            "Focus on Sales Qualified Leads (SQLs)",
+            "Avoid vanity metrics and unsupported volume claims",
+        ],
+        signals=[],
+    ),
+    dict(
+        stage="Stage 5",
+        icon="users",
+        title="Direct Handoff to AEs",
+        summary="Tagthose GTM generates and qualifies additional pipeline while your sales team closes.",
+        points=[
+            "Pass qualified leads directly to your Account Executives",
+            "Your AEs handle initial conversations, booking, sales discussions, and closing",
+        ],
+        signals=[],
+    ),
+]
+
 PROCESS = [
-    ("target", "Define & target", "Agree your ICP with sales and build a scored account list.", "ICP document + tiered account list"),
-    ("server", "Build infrastructure", "Set up separate domains, SPF/DKIM/DMARC and inbox warm-up.", "Authenticated, warmed sending domains"),
-    ("split", "Launch & route replies", "Run sequences; classify every reply and route the interested ones.", "Meetings and context in your CRM"),
-    ("chart", "Report & improve", "Review replies and meetings weekly; tune targeting and messaging.", "Weekly report + change log"),
+    ("target", "ICP Research", "Identify target industries, company size, decision-makers, and qualified target account lists.", "Qualified target account list"),
+    ("trend", "Signal-Based Prospecting", "Track company expansion, new market entry, leadership changes, hiring, and launches relevant to your ICP.", "ICP-matched signal triggers"),
+    ("mail", "LinkedIn + Email Outreach", "Run targeted outreach under a separate neutral brand and domains—never your company name or CRM.", "Brand-insulated outbound"),
+    ("eye", "Qualified SQLs", "Evaluate prospects against agreed ICP criteria to identify genuine sales opportunities.", "Human-vetted SQLs"),
+    ("users", "Handoff to Your AEs", "Pass qualified leads directly to your Account Executives to call, book, and close.", "Direct AE handoff"),
 ]
 
 # ---------------------------------------------------------------- tech stack layers (systems page only)
 LAYERS = [
-    ("layer-data", "Data layer", "Foundation", ["Account intelligence", "Contact enrichment", "Data verification", "ICP signals"],
-     dict(k="Layer 1 · Data", t="Clean, verified inputs", d="Everything downstream depends on the data that enters the system. This layer assembles account and contact data, verifies it and keeps ICP signals current.",
-          p=["Multi-source enrichment, verified before use", "Signals mapped to your ICP tiers", "Hygiene rules that stop bad records reaching sequences"])),
-    ("layer-intel", "Intelligence layer", "Decisioning", ["Reply classification", "Intent analysis", "Lead prioritisation", "Personalisation"],
-     dict(k="Layer 2 · Intelligence", t="AI-assisted judgement, with people in the loop", d="Models classify replies, read intent and rank accounts. Edge cases and high-value accounts go to a person, not to automation.",
-          p=["Reply classification: Interested, Referral, Not now, OOO", "Prioritisation rules your team can read and change", "Personalisation grounded in verified account context"])),
-    ("layer-orch", "Orchestration layer", "Execution", ["Email workflows", "LinkedIn steps", "CRM sync", "Routing"],
-     dict(k="Layer 3 · Orchestration", t="Coordinated execution across channels", d="Workflows decide what happens next, on which channel and when, and keep your CRM as the system of record.",
-          p=["Sequenced touchpoints across approved channels", "Two-way sync of activity and status with your CRM", "Routing by owner, territory or segment"])),
-    ("layer-rev", "Revenue layer", "Outcomes", ["Qualified meetings", "Sales handoff", "Pipeline visibility", "Reporting"],
-     dict(k="Layer 4 · Revenue", t="Meetings your sales team can act on", d="The system exists to hand qualified, context-rich conversations to people, and to show leadership what is working.",
-          p=["Handoff with account and conversation context", "Pipeline and stage visibility", "Reporting that feeds back into targeting and messaging"])),
+    ("layer-data", "External Data", "Foundation", ["ICP calibration", "External sourcing", "Contact verification", "Exclusion rules"],
+     dict(k="Layer 1 · External Data", t="Independent sourcing with zero internal data", d="We never touch your CRM or internal databases. Target accounts and buying committees are researched and verified independently against your ICP and exclusion list.",
+          p=["Zero CRM credentials or internal list uploads required", "Multi-source external verification before outreach", "Clean suppression of existing customers and active SDR accounts"])),
+    ("layer-intel", "Brand Insulation", "Separation", ["Separate entity", "Neutral brand", "Isolated domains", "Authentication"],
+     dict(k="Layer 2 · Brand Insulation", t="Your company name and main domain stay out of outbound", d="All outbound operates under a separate operating structure and isolated domains, protecting your corporate reputation and primary email deliverability.",
+          p=["Separate neutral brand identity—never your corporate name", "Dedicated outbound domains with SPF, DKIM, and DMARC", "Zero impact on everyday corporate email"])),
+    ("layer-orch", "Channel Execution", "Outreach", ["LinkedIn outbound", "Email outbound", "Coordinated timing", "Compliance opt-outs"],
+     dict(k="Layer 3 · Channel Execution", t="Focused on LinkedIn and email outbound", d="Instead of sprawling tool stacks, we focus on the two B2B channels that reliably initiate executive conversations, paced and coordinated cleanly.",
+          p=["Targeted LinkedIn outreach outside your corporate profiles", "Dedicated email outbound under neutral infrastructure", "Immediate opt-out suppression across campaigns"])),
+    ("layer-rev", "SQL Handoff", "Outcomes", ["Human SQL screening", "Context summaries", "AE routing", "Weekly reporting"],
+     dict(k="Layer 4 · SQL Handoff", t="Qualified leads handed straight to your AEs", d="Every positive reply is screened by a person against your SQL criteria before reaching your Account Executives—so AEs focus strictly on calling, booking, and closing.",
+          p=["Human-vetted SQL qualification before handoff", "Full conversation context passed to the owning AE", "Weekly SQL reporting fed back into targeting"])),
 ]
 
-# ---------------------------------------------------------------- trust
+# ---------------------------------------------------------------- trust / Brand Insulation
 TRUST_ALL = [
-    ("server", "Separate, authenticated infrastructure", "Dedicated sending domains, separate from your primary domain, with SPF, DKIM and DMARC configured and mailbox health monitored."),
-    ("user", "Transparent sender identity", "Every message comes from a real, named sender at your company. No disguised identities."),
-    ("ban", "Opt-out & suppression", "Opt-out requests are honoured and suppressed across every channel and future campaign."),
-    ("eye", "Human oversight", "People review edge-case replies, key accounts and anything that needs judgement."),
-    ("database", "Responsible data handling", "Data is collected for a defined business purpose, kept to what the workflow needs and handled under agreed access rules."),
-    ("key", "Permission-aware workflows", "Automations act only within the permissions your team grants, in the tools you approve."),
-    ("lock", "Access management", "Role-based access to systems and credentials, reviewed with your team and revoked when no longer needed."),
-    ("mail", "Paced sending", "Volumes ramp gradually and stay within limits that protect inbox placement."),
+    ("building", "Separate operating entity", "Outbound runs through a separate operating entity, keeping your corporate entity distinct from cold outreach operations."),
+    ("server", "Separate outreach domains", "Email outreach runs on dedicated, separate outreach domains—never on your primary corporate domain."),
+    ("shield", "No outreach under your company name", "Outreach operates under a separate, neutral brand—never in your company's name or from leadership profiles."),
+    ("eye", "No primary-domain exposure", "Your primary corporate domain and everyday company email are never exposed through our outbound operations."),
+    ("lock", "No CRM or internal data access", "We do not require access to your CRM, customer lists, or internal databases to research or run outreach."),
+    ("check", "Human SQL qualification", "Every positive response is evaluated against agreed ICP criteria before an SQL is handed to your Account Executives."),
+    ("ban", "Opt-out & suppression", "Opt-out requests are honoured promptly and suppressed across active and future campaigns."),
+    ("users", "SDR team coexistence", "Territory and account exclusions keep our parallel lane clear of accounts your 5–10 SDRs are actively working."),
 ]
-TRUST_HOME = TRUST_ALL[:4]
-DISCLAIMER = "These describe how we design and operate systems. They are not legal advice or a certification. We work with your legal, security and compliance teams to align each programme with the rules that apply to you."
+TRUST_HOME = TRUST_ALL[:5]
+DISCLAIMER = (
+    "Brand Insulation describes the operational and technical separation of operating entity, neutral branding, outreach domains, and data systems used in our outbound programmes. "
+    "It is not legal advice, and we align with your commercial and compliance requirements during scoping."
+)
 
-# ---------------------------------------------------------------- audience (driven by MIN_COMPANY_SIZE)
+# ---------------------------------------------------------------- audience (driven by MIN_COMPANY_SIZE = 100)
 def audience(min_size):
     return [
-        ("trend", "SCALING PAST FOUNDER-LED SALES", "Your first outbound engine, built properly",
-         ["Founder still closing most deals", "A sales hire or two ready for meetings", f"{min_size}+ employees with a proven offer"]),
-        ("chart", "SALES TEAMS THAT NEED MORE PIPELINE", "More meetings from the team you have",
-         ["Reps with capacity for more meetings", "Outbound running, but leaking", "No appetite for more SDR headcount"]),
-        ("building", "MULTI-TEAM REVENUE ORGS", "One system across segments and regions",
-         ["Several segments, regions or BUs", "Brand-risk and governance requirements", "CRM as the system of record"]),
+        ("users", "ESTABLISHED B2B SALES OPERATIONS", "More pipeline alongside your existing SDRs",
+         [f"{min_size}–2,000 employees with established B2B sales operations", "Approximately 5–10 existing SDRs focused on core accounts", "Need for additional qualified pipeline without adding SDR headcount"]),
+        ("shield", "BRAND-CONSCIOUS REVENUE LEADERS", "Zero primary-brand or domain risk",
+         ["No outreach sent in your company's brand name", "No exposure of your primary corporate domain", "Separate, neutral outbound lane alongside your internal team"]),
+        ("lock", "SECURITY-FIRST & LEAN REVOPS TEAMS", "No CRM or internal data bottlenecks",
+         ["No CRM credentials, internal lists, or database access required", "Incremental Sales Qualified Leads without IT onboarding delays", "Direct handoff to your AEs to call, book, and close"]),
     ]
 
 NOT_FIT = [
-    "You don't yet have a defined offer that customers have paid for",
-    "Nobody on your side can take and run the meetings we book",
-    "You want a one-off list blast rather than a system",
-    "You need guaranteed volume regardless of fit or deliverability",
+    "You don't yet have Account Executives ready to call, book, and close qualified leads",
+    "You haven't validated your B2B offer with paying customers yet",
+    "You want outreach sent directly from your own company domain or executive profiles",
+    "You're looking to buy raw sending metrics instead of Sales Qualified Leads",
 ]
 
 # ---------------------------------------------------------------- comparison
-COMPARE_COLS = ["Tagthose", "Hiring 2 SDRs", "Typical lead-gen agency", "DIY tools"]
+COMPARE_COLS = ["Tagthose GTM", "Hiring more SDRs", "Traditional outbound setup"]
 def compare_rows(cfg):
-    weeks = cfg.get("LIVE_IN_WEEKS")
-    t_first = f"System live in {weeks} weeks" if weeks else "After domain warm-up, with a dated plan from the audit"
-    costs = [e for e in cfg.get("ENGAGEMENTS", []) if e.get("from")]
-    t_cost = ("From " + min((e["from"] for e in costs), key=len) + "/month") if (cfg.get("PRICING_PUBLIC") and costs) else "Fixed quote after the audit"
     return [
-        ("Time to first meetings", [t_first, "Hiring, onboarding and ramp first", "Quick start on their infrastructure", "Depends on your team's spare time"]),
-        ("Monthly cost", [t_cost, "Two salaries, tools and management time", "Retainer, often per meeting", "Tool subscriptions plus your time"]),
-        ("Who owns domains and data", ["You do", "You do", "Often the agency", "You do"]),
-        ("Reply handling", ["Classified and routed to the owning rep", "Manual, depends on the rep", "Varies; often forwarded in batches", "Shared inbox, manual"]),
-        ("Deliverability risk", ["Low: separate, authenticated, monitored domains", "Depends on who sets it up", "Shared infrastructure, little visibility", "High without SPF/DKIM/DMARC and warm-up"]),
-        ("When you stop", ["You keep domains, data and workflows", "Knowledge leaves with the people", "Pipeline stops; assets may stay with them", "You keep the tools you pay for"]),
+        ("Needs access to your CRM or internal data", ["NO", "Yes", "Depends on the operating model."]),
+        ("Outreach sent in your company's brand name", ["NO", "Yes", "Often YES."]),
+        ("Primary domain exposure", ["Isolated on separate outreach domains", "Uses your corporate domain", "Depends on domain configuration"]),
+        ("SDR headcount & management overhead", ["None — SQLs handed directly to your AEs", "Recruiting, payroll, tooling, and coaching", "Varies by internal management overhead"]),
+        ("Who handles booking & closing", ["Your AEs call, book, and close vetted SQLs", "Internal SDRs book for AEs", "Depends on team or agency workflow"]),
+        ("Commercial model", ["Pricing after a 20-min audit.", "Fixed payroll, benefits, and stack", "Retainer or scoped engagement"]),
     ]
 
 # ---------------------------------------------------------------- FAQ (homepage). None = TODO, omitted until filled.
 def home_faq(cfg):
-    weeks = cfg.get("LIVE_IN_WEEKS")
     mins = cfg.get("AUDIT_MINUTES") or 20
-    priced = [e for e in cfg.get("ENGAGEMENTS", []) if e.get("from")]
-    cost = (" ".join(f'{e["name"]} starts from {e["from"]}.' for e in priced) + " Exact scope is quoted after the audit."
-            if cfg.get("PRICING_PUBLIC") and priced else
-            "It depends on scope: a single module costs less than a full build-and-run engagement. We give you a fixed quote after the audit call, before you commit to anything.")
-    speed = (f"The system is typically live in {weeks} weeks. New sending domains need warm-up before volume ramps, so meetings follow once sequences are running."
-             if weeks else
-             "New sending domains need a warm-up period before volume can ramp, so meetings aren't instant. You get a dated plan for your situation after the audit.")
     return [
-        ("How much does it cost?", cost),
-        ("How fast do we see meetings?", speed),
-        ("Do you guarantee meetings?", None),  # TODO business policy: guarantee or not, and terms
-        ("Who owns the domains, data and workflows if we stop?", "You do. Sending domains, mailboxes, data and workflows are set up in your name and your accounts, and stay with you."),
-        ("Will this hurt our main domain?", "No. Cold outreach runs on separate sending domains with SPF, DKIM and DMARC and a warm-up period. Your primary domain isn't used for cold email."),
-        ("Which CRMs do you work with?", "We build around your CRM as the system of record and confirm the specific integration during scoping, after we've reviewed your set-up and access."),
-        ("How much time does our team need to put in?", "Expect an ICP workshop, approval of messaging, access to your tools and someone to take the meetings. We handle the build and, on Build + run, the day-to-day."),
-        ("What does the audit call cover?", f"In {mins} minutes we review your current outbound, deliverability and reply flow. You leave with a prioritised fix list, whether or not you work with us."),
+        ("Do you need access to our CRM or internal data?",
+         "No. Tagthose GTM operates independently and does not require access to your CRM, internal databases, or customer lists. We research target accounts, track relevant buying signals, and verify decision-maker contacts externally using the ICP criteria and exclusion rules you share during onboarding."),
+        ("Will prospects know the outreach is from us?",
+         "Outreach operates through a separate, neutral brand and separate outreach domains rather than your primary company brand or domain. Once a prospect meets agreed ICP criteria and is passed as a qualified SQL to your Account Executives, your AEs engage them directly as your company to handle conversations, booking, and closing."),
+        ("Will this clash with our existing SDR team?",
+         "No. Tagthose GTM operates alongside your existing sales team—typically 5–10 SDRs—to generate additional qualified pipeline. SQLs go directly to your Account Executives, and the service is not intended to replace your existing SDRs. During onboarding we align on segment and account exclusions so both lanes stay cleanly separated."),
+        ("What does your team actually deliver to our AEs?",
+         "We run LinkedIn and email outbound end to end—from ICP research and signal-based prospecting to lead qualification. When a prospect matches agreed ICP criteria and shows genuine buying interest, we pass that Sales Qualified Lead directly to your Account Executives to handle conversations, booking, and closing."),
+        ("Will this affect our primary corporate domain?",
+         "No. All email outreach runs on separate, dedicated outreach domains under our neutral infrastructure. Your primary corporate domain is never used in our outbound operations."),
+        ("How much does it cost?",
+         f"Pricing after a {mins}-min audit. Scope depends on your target ICP, market coverage, and AE handoff requirements, and we provide a clear proposal after reviewing your setup on the audit call."),
+        ("What happens on the 20-minute audit call?",
+         f"In {mins} minutes we review your current SDR coverage, AE capacity, target ICP, and brand guardrails to confirm fit and map how an insulated LinkedIn and email lane would generate additional SQLs for your AEs."),
     ]
 
 def faq_items(items):
@@ -250,61 +375,75 @@ def faq_items(items):
 
 # ---------------------------------------------------------------- audit call bullets
 def audit_bullets(cfg):
-    out = ["We review your current outbound, deliverability and reply flow.",
-           "You leave with a prioritised fix list.",
-           "No obligation, and no pitch deck."]
-    return out
+    return [
+        "We review your ICP, existing SDR coverage, and AE capacity.",
+        "We map how neutral-brand LinkedIn and email outbound can run without CRM or domain access.",
+        "You get clear scope and pricing after the 20-min audit—no obligation.",
+    ]
 
-ROLES = ["Founder / CEO", "VP / Head of Sales", "Head of Growth / Marketing", "RevOps / Sales Ops", "SDR / BDR manager", "Other"]
-GOALS = [("meetings", "More qualified meetings"), ("deliverability", "Fix deliverability"), ("replies", "Reply handling"),
-         ("crm", "CRM & RevOps cleanup"), ("unsure", "Not sure yet")]
+ROLES = [
+    "VP / Head of Sales",
+    "CRO / Chief Revenue Officer",
+    "Director of Sales Development",
+    "Head of Growth / Demand Gen",
+    "RevOps / Sales Ops",
+    "Founder / CEO",
+    "Other",
+]
+
+GOALS = [
+    ("sqls", "More SQLs for AEs via LinkedIn & Email"),
+    ("headcount", "Scale pipeline without adding SDR headcount"),
+    ("insulation", "Protect primary brand & domain"),
+    ("capabilities", "Explore additional capabilities"),
+]
 
 # ---------------------------------------------------------------- landing pages
 LPS = {
     "pipeline-audit": dict(
-        title="Free Outbound Teardown | Tagthose GTM",
-        desc="We review your domains, sequences and reply handling and send a prioritised fix list. Free, no obligation.",
-        eyebrow="Free outbound teardown",
-        sub="We review your sending domains, sequences and reply handling and send you a prioritised fix list within {turn}.",
-        pains=["Replies land, but meetings don't follow", "Open and reply rates dropping with no clear reason", "Nobody owns the gap between outbound and the CRM"],
-        inside_h="What's in the teardown",
-        inside=[("server", "Domain & deliverability check", "SPF, DKIM, DMARC, sending domains and mailbox health."),
-                ("mail", "Sequence review", "Targeting, copy and cadence against your ICP."),
-                ("split", "Reply-handling review", "How fast interested replies reach a rep, and what gets lost."),
-                ("file", "Prioritised fix list", "What to fix first, written up and sent to you.")],
-        faq=["What does the audit call cover?", "Will this hurt our main domain?", "Who owns the domains, data and workflows if we stop?", "How much does it cost?"],
+        title="20-Min Pipeline Audit | Tagthose GTM",
+        desc="See how LinkedIn and email outbound under a separate neutral brand delivers SQLs straight to your AEs without CRM access.",
+        eyebrow="20-min pipeline audit",
+        sub="We review your ICP, SDR coverage, and AE capacity—and map how neutral-brand LinkedIn and email outbound can add SQLs without CRM access or primary-domain exposure.",
+        pains=["AEs need more SQLs without adding SDR headcount", "Strict brand or domain risk blocks aggressive outbound", "Infosec or RevOps queues stall external vendor CRM integrations"],
+        inside_h="What the 20-min audit covers",
+        inside=[("target", "ICP & SDR alignment", "Where incremental SQLs complement your existing 5–10 person SDR team."),
+                ("shield", "Brand insulation check", "How outreach stays separate from your company name and primary domain."),
+                ("lock", "Zero-CRM workflow", "How external sourcing and AE handoff run with zero internal data access."),
+                ("users", "AE handoff plan", "Clear scope and pricing after the 20-min audit.")],
+        faq=["Do you need access to our CRM or internal data?", "Will prospects know the outreach is from us?", "Will this clash with our existing SDR team?", "How much does it cost?"],
         step1_only=True,
-        form_title="Get your free teardown",
-        cta="Get my free teardown"),
+        form_title="Request your 20-min audit",
+        cta="Book a 20-min pipeline audit"),
     "cold-email-deliverability": dict(
-        title="Cold Email Deliverability & Infrastructure | Tagthose",
-        desc="Separate sending domains, SPF/DKIM/DMARC, inbox warm-up and monitoring, set up so your cold email lands in the inbox.",
-        eyebrow="Cold email infrastructure",
-        sub="Separate sending domains, SPF/DKIM/DMARC, inbox warm-up and health monitoring, set up and run so your outbound lands in the inbox and your main domain stays clean.",
-        pains=["Cold email landing in spam or promotions", "Outreach sent from your main company domain", "No warm-up, no monitoring, no idea why replies dropped"],
-        inside_h="What we set up",
-        inside=[("server", "Separate sending domains", "Registered to you, never your primary domain."),
-                ("shield", "SPF, DKIM and DMARC", "Authentication configured and checked on every domain."),
-                ("clock", "Warm-up and pacing", "Volumes ramp gradually within safe limits."),
-                ("eye", "Health monitoring", "Mailbox health watched, with a runbook for issues.")],
-        faq=["Will this hurt our main domain?", "Who owns the domains, data and workflows if we stop?", "How fast do we see meetings?", "How much does it cost?"],
+        title="Brand-Insulated Email Outbound | Tagthose GTM",
+        desc="Email outbound operated under a separate, neutral brand and isolated domains—delivering SQLs to your AEs without touching your primary domain.",
+        eyebrow="Brand-insulated email outbound",
+        sub="Separate operating entity, isolated outbound domains, and human SQL screening—so your primary corporate domain stays clean and qualified leads go straight to your AEs.",
+        pains=["Primary-brand cold email risks corporate domain reputation", "Vendors demand access to your CRM and internal lists", "Unqualified replies waste Account Executive selling time"],
+        inside_h="How our email lane works",
+        inside=[("shield", "Separate neutral brand", "Never sent in your company name or from your corporate domain."),
+                ("server", "Isolated outbound domains", "SPF, DKIM, and DMARC configured on separate infrastructure."),
+                ("lock", "Zero CRM or data access", "Prospects sourced and verified externally against your ICP."),
+                ("users", "Handoff to Your AEs", "Qualified SQLs routed straight to your AEs to call, book, and close.")],
+        faq=["Will this affect our primary corporate domain?", "Will prospects know the outreach is from us?", "Do you need access to our CRM or internal data?", "How much does it cost?"],
         step1_only=False,
-        form_title="Book a deliverability audit",
+        form_title="Book a 20-min pipeline audit",
         cta=PRIMARY_CTA,
         service="outbound-infrastructure"),
     "ai-sdr-alternative": dict(
-        title="AI SDR & Appointment Setting Alternative | Tagthose",
-        desc="Instead of renting an agency or an AI SDR seat, get an outbound system you own: targeting, sending, reply routing and CRM handoff.",
-        eyebrow="AI SDR alternative",
-        sub="Instead of renting an agency or an AI SDR seat, we build the outbound system in your accounts: targeting, deliverability-safe sending, reply routing and CRM handoff. You keep all of it.",
-        pains=["Agency pipeline stops the day the retainer does", "AI SDR tools send volume, but who owns the domains and data?", "Replies need a person's judgement before they reach your reps"],
-        inside_h="What you own at the end",
-        inside=[("target", "Your ICP and account list", "Documented, scored and adjustable."),
-                ("server", "Your sending domains", "Authenticated and warmed, registered to you."),
-                ("split", "Your reply routing", "Interested, Referral, Not now, OOO, routed to reps."),
-                ("workflow", "Your CRM workflows", "Handoff, reporting and documentation.")],
-        faq=["Who owns the domains, data and workflows if we stop?", "How much does it cost?", "How much time does our team need to put in?", "What does the audit call cover?"],
+        title="Incremental AE Pipeline Without SDR Headcount | Tagthose GTM",
+        desc="Add Sales Qualified Leads for your AEs alongside your existing SDR team—without hiring more SDRs or exposing your primary brand.",
+        eyebrow="Incremental AE pipeline",
+        sub="Instead of adding more SDR headcount or exposing your primary brand, we run standalone LinkedIn and email outbound under a neutral brand and hand vetted SQLs straight to your AEs.",
+        pains=["Hiring and ramping additional SDRs takes months", "AI SDR tools still tie outreach to your brand and require internal data", "Your 5–10 SDRs are already at capacity on core accounts"],
+        inside_h="What your sales org gets",
+        inside=[("linkedin", "LinkedIn + Email outbound", "Focused execution on the two highest-signal B2B channels."),
+                ("shield", "Brand Insulation", "Separate operating entity and isolated outbound domains."),
+                ("lock", "Zero internal footprint", "No CRM logins, no customer data uploads, no IT bottlenecks."),
+                ("users", "Handoff to Your AEs", "AEs call, book, and close vetted Sales Qualified Leads.")],
+        faq=["Will this clash with our existing SDR team?", "Do you need access to our CRM or internal data?", "Will prospects know the outreach is from us?", "How much does it cost?"],
         step1_only=False,
-        form_title="Book a pipeline audit",
+        form_title="Book a 20-min pipeline audit",
         cta=PRIMARY_CTA),
 }
