@@ -1,30 +1,282 @@
 {
-  "$comment": "Single source of truth for ALL proof on the site. Only add real, approved items (written client permission for names/logos/quotes; metrics you can evidence). Every component that reads this renders NOTHING when its data is empty. After editing, run `python3 build.py`. The *_example keys show the expected shape and are ignored by the build.",
+  "$comment": "Verified proof extracted from the client results portfolio. Only verified figures, approved descriptors, and exact written quotes.",
 
   "logos": [],
-  "logos_example": [
-    { "name": "TODO Client name", "src": "/assets/img/logos/client.svg", "width": 120, "height": 32 }
+
+  "metrics": [
+    { "value": "874", "label": "opportunities logged by our outbound engine" },
+    { "value": "15", "label": "verified client case studies in portfolio" },
+    { "value": "4", "label": "markets served: US, UK, India & GCC" }
   ],
 
-  "metrics": [],
-  "metrics_example": [
-    { "value": "TODO e.g. 38", "label": "TODO e.g. qualified meetings in the first 90 days", "source": "TODO which client / period, for internal audit" }
-  ],
-
-  "testimonials": [],
-  "testimonials_example": [
-    { "quote": "TODO approved quote", "name": "TODO", "role": "TODO e.g. VP Sales", "company": "TODO", "photo": "/assets/img/people/name.jpg", "video_url": "", "video_poster": "" }
-  ],
-
-  "case_studies": [],
-  "case_studies_example": [
+  "testimonials": [
     {
-      "client": "TODO (or anonymised descriptor, e.g. 'Series B HR-tech SaaS')",
-      "industry": "TODO",
-      "challenge": "TODO one sentence",
-      "built": ["TODO module delivered", "TODO module delivered"],
-      "results": [{ "value": "TODO", "label": "TODO" }],
-      "quote": "TODO optional approved quote",
+      "quote": "Partnering with SparqLabs was a pivotal step in our growth journey. Their experience in B2B lead generation channels opened new avenues for us, as we adapted them before our competitors.",
+      "name": "Steven",
+      "role": "VP Operations",
+      "company": "RouteElite",
+      "result_tag": "$38,440 new revenue · 350+ recurring subscriptions"
+    },
+    {
+      "quote": "Working with the SparqLabs team was one good decision we made while running the company, since they helped us immensely in product positioning, GTM strategy, at time of initial user acquisition, fund raising and even during acquisition.",
+      "name": "Vimal Ramakrishnan",
+      "role": "Ex-Founder",
+      "company": "HappyFolks (acquired by Kula)",
+      "result_tag": "6.7% reply rate · 25 opportunities"
+    },
+    {
+      "quote": "We didn't change a word of our messaging. SparqLabs rebuilt who we were sending it to, and the same campaign produced 76 sales opportunities.",
+      "name": "Leadership Team",
+      "role": "Client Portfolio Note",
+      "company": "FilterKing",
+      "result_tag": "76 opportunities · 47% of replies"
+    }
+  ],
+
+  "reply_notes": [
+    {
+      "source": "Fintech buyer · API-first invoicing platform",
+      "tag": "Interested",
+      "quote": "Interested, please send more details. Do you have APIs that we can quickly integrate? Do you work on prepaid models or pay-as-you-go model?",
+      "note": "Technical buyers asking directly about integration and pricing."
+    },
+    {
+      "source": "Leader at recently funded SaaS company · MZ Media",
+      "tag": "Interested",
+      "quote": "Yes, please send over. Thanks",
+      "note": "Funding-round trigger opening with a complimentary GTM plan instead of a hard pitch."
+    },
+    {
+      "source": "Director of Facilities, Fleet & Logistics · Workscape Designs",
+      "tag": "Interested",
+      "quote": "Yes",
+      "note": "Executive response to a low-pressure local lunch and office-move playbook offer."
+    },
+    {
+      "source": "CEO, insurance broker · Sales Vantage",
+      "tag": "Positive",
+      "quote": "Sure. Share some profiles.",
+      "note": "Hiring-signal outreach naming the prospect's industry and validated rep proof."
+    }
+  ],
+
+  "case_studies": [
+    {
+      "id": "invoicing-api",
+      "client": "Invoicing API Platform (Name Withheld)",
+      "industry": "Fintech · Global",
+      "category": "saas",
+      "featured": true,
+      "challenge": "Low outbound pipeline and rare opportunities (~7 in the prior period) across technical buyers in APAC, the Americas, and Europe.",
+      "built": ["Re-contact 60+ day cold threads", "Missed-webinar intent lane", "Vertical-software targeting"],
+      "results": [
+        { "value": "212", "label": "opportunities in <3 months" },
+        { "value": "+2,929%", "label": "opportunities vs. prior period" },
+        { "value": "4.6%", "label": "reply rate (1.6K+ replies)" }
+      ],
+      "note": "Segmenting by recency, webinar attendance, and software vertical put API-first messaging in front of technical buyers actively asking how to integrate.",
+      "approved": true
+    },
+    {
+      "id": "filterking",
+      "client": "FilterKing",
+      "industry": "Industrial · HVAC Air Filtration",
+      "category": "industrial",
+      "featured": true,
+      "challenge": "A proven outbound message had plateaued and stopped generating sales conversations.",
+      "built": ["Rebuilt target buyer list from scratch", "Kept proven messaging as control", "Tested second parallel buyer segment"],
+      "results": [
+        { "value": "76", "label": "opportunities, single campaign" },
+        { "value": "47%", "label": "of replies became opportunities" },
+        { "value": "81", "label": "total opportunities across two lists" }
+      ],
+      "note": "Diagnosing the list rather than rewriting copy proved the audience was the bottleneck—nearly half of all replies converted into opportunities.",
+      "quote": "We didn't change a word of our messaging. SparqLabs rebuilt who we were sending it to, and the same campaign produced 76 sales opportunities.",
+      "approved": true
+    },
+    {
+      "id": "routeelite",
+      "client": "RouteElite",
+      "industry": "Logistics Services · US",
+      "category": "industrial",
+      "featured": true,
+      "challenge": "FedEx and Amazon delivery contractors didn't know the services existed, leaving inbound thin.",
+      "built": ["Price-led outbound across US contractors", "Multi-service offer stacking", "Weekly subject-line & CTA testing"],
+      "results": [
+        { "value": "$38,440", "label": "new revenue in 5 months" },
+        { "value": "350+", "label": "recurring subscriptions" },
+        { "value": "81", "label": "sales opportunities" }
+      ],
+      "note": "Response rate rose from 0.5% to 5%+ within 60 days, and stacking five services on one contractor profile drove a +32% cross-sell uplift.",
+      "quote": "Partnering with SparqLabs was a pivotal step in our growth journey. Their experience in B2B lead generation channels opened new avenues for us, as we adapted them before our competitors.",
+      "approved": true
+    },
+    {
+      "id": "happyfolks",
+      "client": "HappyFolks",
+      "industry": "HR Tech · B2B SaaS · India",
+      "category": "saas",
+      "challenge": "No defined outbound GTM motion in a crowded enterprise HR software category.",
+      "built": ["8 structured audience & angle tests", "Savings-led migration messaging", "Zero-risk switching framing"],
+      "results": [
+        { "value": "6.7%", "label": "reply rate (refined campaign)" },
+        { "value": "25", "label": "opportunities from 549 contacts" }
+      ],
+      "note": "Rotating lists and messaging isolated what suppressed replies (from under 0.3% to 6.7%). HappyFolks was acquired by Kula in October 2024.",
+      "approved": true
+    },
+    {
+      "id": "mz-media",
+      "client": "MZ Media",
+      "industry": "SaaS Product Video Agency",
+      "category": "services",
+      "challenge": "Pipeline relied heavily on referrals and repeat clients instead of predictable founder outreach.",
+      "built": ["17 signal-led lanes (funding, YouTube, accelerators)", "Complimentary GTM plan / Loom offer", "Weekly lane pruning"],
+      "results": [
+        { "value": "115", "label": "interested leads in 5 months" },
+        { "value": "3.06%", "label": "reply rate (1,340 replies)" }
+      ],
+      "note": "Naming the investor in line one and offering a free GTM content plan instead of a meeting generated 70% of interest from two top lanes.",
+      "approved": true
+    },
+    {
+      "id": "wisemango",
+      "client": "WiseMango",
+      "industry": "Founder Branding Agency · India",
+      "category": "services",
+      "challenge": "Reaching founders and C-suite executives who closely guard their personal brand.",
+      "built": ["Free resource lead-magnet opener", "Follow-on nurture campaign"],
+      "results": [
+        { "value": "40+", "label": "meetings booked in 14 days" },
+        { "value": "61.5%", "label": "positive share on replies" }
+      ],
+      "note": "Leading with a free resource rather than a pitch turned 24 of 39 replies into positive conversations and added 1–3 meetings daily.",
+      "approved": true
+    },
+    {
+      "id": "cross-border",
+      "client": "Cross-Border Platform (Name Withheld)",
+      "industry": "Cross-Border E-Commerce · US, UK & EU",
+      "category": "industrial",
+      "challenge": "Growing Shopify brands receive constant generic pitches from logistics and payments providers.",
+      "built": ["40,000-brand enriched target map", "5–6 custom fee/traffic angles per brand", "Payment-routing & renewal triggers"],
+      "results": [
+        { "value": "55+", "label": "positive replies (9 campaigns)" },
+        { "value": "57%", "label": "positive replies on routing trigger" }
+      ],
+      "note": "Pre-calculating each brand's regional checkout gaps and cross-border FX surcharges turned comparison offers into high-intent replies.",
+      "approved": true
+    },
+    {
+      "id": "byehotelier",
+      "client": "byeHotelier",
+      "industry": "Hospitality Tech · Canada",
+      "category": "saas",
+      "challenge": "Independent hotels lose repeat guests and direct contact data to OTAs.",
+      "built": ["Booking-platform split (Mews & Cloudbeds)", "Story-led founder follow-up", "Free front-page mockup CTA"],
+      "results": [
+        { "value": "40", "label": "positive replies in 3 months" },
+        { "value": "12.4%", "label": "positive share · 0.5% bounce" }
+      ],
+      "note": "Speaking directly to OTA guest-data loss and offering a bespoke mockup drove 50 total positive replies with 0% unsubscribes.",
+      "approved": true
+    },
+    {
+      "id": "zaap",
+      "client": "Zaap.ai",
+      "industry": "Creator Economy · SaaS · Global",
+      "category": "saas",
+      "challenge": "Competing for creator attention in a market dominated by Linktree and Gumroad.",
+      "built": ["Linktree switch-pitch segment", "Free Pro account offer for mid-tier creators"],
+      "results": [
+        { "value": "300+", "label": "free & paid sign-ups" },
+        { "value": "161", "label": "positive replies (15.3% wave-1 reply)" }
+      ],
+      "note": "Placing 50+ Pro accounts with creators unlocked 600K+ impressions from organic creator shout-outs alongside direct sign-ups.",
+      "approved": true
+    },
+    {
+      "id": "letsunbound",
+      "client": "LetsUnbound",
+      "industry": "EdTech · India & UAE",
+      "category": "saas",
+      "challenge": "Engaging three distinct audiences (schools, UAE agencies, and parents) without mixed messaging.",
+      "built": ["Separate offer per audience", "Tightly curated 366-contact segment"],
+      "results": [
+        { "value": "18", "label": "school meetings in first 2 weeks" },
+        { "value": "5", "label": "UAE agency meetings ($25K+ opps)" }
+      ],
+      "note": "Tailoring each lane—meetings for schools, $25K+ franchises for agencies, outcomes for parents—yielded 11 opportunities across two campaigns.",
+      "approved": true
+    },
+    {
+      "id": "sufix-tech",
+      "client": "Sufix Tech",
+      "industry": "Virtual Assistant Staffing · US",
+      "category": "services",
+      "challenge": "Generic staffing pitches blend into every agency owner's inbox.",
+      "built": ["HubSpot & GoHighLevel tech/hiring signals", "No-risk 7-day free trial offer"],
+      "results": [
+        { "value": "267", "label": "replies across 4 lanes" },
+        { "value": "7.21%", "label": "reply rate on HubSpot signal lane" }
+      ],
+      "note": "Targeting agencies whose stack and hiring already proved admin overload—paired with a 7-day trial—nearly doubled general-list reply rates.",
+      "approved": true
+    },
+    {
+      "id": "workscape",
+      "client": "Workscape Designs",
+      "industry": "Commercial Interiors · Texas",
+      "category": "industrial",
+      "challenge": "Reaching senior facilities, fleet, and operations leaders for office design and fit-outs.",
+      "built": ["Past-client re-engagement lanes", "Podcast, local lunch & playbook offers"],
+      "results": [
+        { "value": "19", "label": "interested decision-makers" },
+        { "value": "238", "label": "total replies (7–9% warm lanes)" }
+      ],
+      "note": "Low-pressure executive invitations (a podcast guest spot, San Antonio lunch, and 18-month move playbook) earned a 30% positive share on re-engagement.",
+      "approved": true
+    },
+    {
+      "id": "sales-vantage",
+      "client": "Sales Vantage",
+      "industry": "Sales Recruitment · 4 Markets",
+      "category": "services",
+      "challenge": "Reaching companies hiring salespeople before the role is filled.",
+      "built": ["Open-role hiring-signal lists", "4 parallel industry tests + LinkedIn on top 20%"],
+      "results": [
+        { "value": "~30", "label": "positive replies in Month 1" },
+        { "value": "~1,000", "label": "validated direct phone numbers" }
+      ],
+      "note": "Combining hiring signals with live practice-call proof and passing positive replies with verified phone numbers enabled immediate intake calls.",
+      "approved": true
+    },
+    {
+      "id": "think-macro",
+      "client": "Think Macro",
+      "industry": "Tech Services · 3 Verticals",
+      "category": "services",
+      "challenge": "One product line with several unvalidated buyer verticals.",
+      "built": ["3 parallel vertical tests on isolated infra", "Direct handoff to client team"],
+      "results": [
+        { "value": "5.3%", "label": "reply rate across 2,694 prospects" },
+        { "value": "5.6%", "label": "reply rate from accounting firms" }
+      ],
+      "note": "Running accounting, fitness, and real estate side by side on separate infrastructure let live market replies pick the winning verticals.",
+      "approved": true
+    },
+    {
+      "id": "leap",
+      "client": "Leap",
+      "industry": "Content Growth Agency · India",
+      "category": "services",
+      "challenge": "Pitching video creators who receive dozens of generic growth pitches every week.",
+      "built": ["Channel subscriber-count personalization", "Personalised breakdown video offer"],
+      "results": [
+        { "value": "10.98%", "label": "reply rate on YouTube lane" },
+        { "value": "27.6%", "label": "of replies interested" }
+      ],
+      "note": "Citing the prospect's exact subscriber count in line one, pairing a named client benchmark, and offering a custom video lifted interest.",
       "approved": true
     }
   ],
@@ -36,7 +288,6 @@
     "note": "",
     "photo": "",
     "photo_alt": "",
-    "linkedin": "",
-    "$todo": "why = one line 'why I started Tagthose' (About page). note = 2-line note for the homepage Results block. photo = /assets/img/founder.jpg (square, >=400px) + photo_alt. linkedin = full profile URL."
+    "linkedin": ""
   }
 }

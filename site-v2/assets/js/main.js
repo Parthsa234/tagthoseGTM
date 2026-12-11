@@ -478,5 +478,24 @@
     });
   });
 
+  /* =========================================================== case study sector filter */
+  var csFilters = $$("[data-cs-filter]");
+  if (csFilters.length) {
+    var csCards = $$("[data-cs-cat]");
+    csFilters.forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var cat = btn.getAttribute("data-cs-filter");
+        csFilters.forEach(function (b) {
+          var on = b === btn;
+          b.classList.toggle("is-active", on);
+          b.setAttribute("aria-pressed", String(on));
+        });
+        csCards.forEach(function (c) {
+          c.hidden = cat !== "all" && c.getAttribute("data-cs-cat") !== cat;
+        });
+      });
+    });
+  }
+
   $$("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 })();
