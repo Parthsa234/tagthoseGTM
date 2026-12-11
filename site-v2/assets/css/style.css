@@ -1008,3 +1008,43 @@ body.menu-open .sticky-cta { display: none !important; }
 .tm-video { position: relative; display: flex; align-items: center; justify-content: center; min-height: 140px; border-radius: 12px; background: #1c1c1c; color: #fff; margin-bottom: 14px; overflow: hidden; }
 .tm-video img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .55; }
 .tm-play { position: relative; z-index: 1; display: inline-flex; align-items: center; gap: 8px; padding: 9px 15px; border-radius: 999px; background: rgba(255,255,255,.94); color: var(--ink); font: 600 13.5px/1 var(--text); box-shadow: var(--shadow-sm); }
+
+/* 15-card Case Studies proof section + Reviews section */
+.cs-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 28px; }
+.cs-filter { min-height: 40px; padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line-2); background: #fff; color: var(--muted); font: 600 13.5px/1 var(--text); cursor: pointer; transition: all .25s var(--ease); }
+.cs-filter:hover { border-color: var(--ink); color: var(--ink); }
+.cs-filter.is-active { background: #1c1c1c; border-color: #1c1c1c; color: #fff; }
+.cs-feat-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-bottom: 18px; }
+.cs-snip-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.cs-card { display: flex; flex-direction: column; padding: 24px; gap: 10px; }
+.cs-card[hidden] { display: none; }
+.cs-card .case-ind { margin: 0; }
+.cs-card .h3 { font-size: 20px; margin: 0; }
+.cs-feat .h3 { font-size: 22px; }
+.cs-ch { font-size: 14.5px; color: var(--muted); margin: 0; }
+.cs-metrics { list-style: none; margin: 4px 0 0; padding: 12px; border-radius: 12px; background: var(--panel); display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 10px 12px; }
+.cs-metrics li { display: flex; flex-direction: column; gap: 2px; }
+.cs-metrics b { font: 800 20px/1.1 var(--display); color: var(--ink); }
+.cs-feat .cs-metrics b { font-size: 23px; }
+.cs-metrics span { font-size: 12px; color: var(--muted); line-height: 1.3; }
+.cs-tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.cs-tags li { font: 500 11.5px/1.2 var(--text); color: #3a4252; background: var(--bg); border: 1px solid var(--line); padding: 5px 9px; border-radius: 999px; }
+.cs-note { margin: auto 0 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13.5px; line-height: 1.5; color: #3a4252; }
+.cs-note b { color: var(--ink); font-weight: 600; }
+.rev-grid { margin-top: 0; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.rev-card { display: flex; flex-direction: column; padding: 26px; }
+.rev-tag { align-self: flex-start; margin-bottom: 14px; font: 600 11.5px/1.1 var(--mono); color: var(--lime-ink); background: rgba(200,245,60,.28); padding: 6px 10px; border-radius: 999px; }
+.rev-card blockquote { margin: 0 0 18px; font-size: 15.5px; line-height: 1.55; color: var(--ink); }
+.rev-card figcaption { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13.5px; color: var(--muted); }
+.rev-card figcaption b { display: block; color: var(--ink); margin-bottom: 2px; }
+.rep-block { margin-top: 28px; }
+.rep-h { margin-bottom: 14px; text-align: center; color: var(--muted); font-size: 15px; font-weight: 600; }
+.rep-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.rep-card { padding: 20px 22px; display: flex; flex-direction: column; gap: 8px; }
+.rep-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.rep-src { font: 600 12px/1.2 var(--mono); color: var(--muted-2); }
+.rep-badge { font: 600 11px/1 var(--text); color: var(--lime-ink); background: rgba(200,245,60,.28); padding: 4px 8px; border-radius: 999px; white-space: nowrap; }
+.rep-q { margin: 0; font: 600 15px/1.45 var(--text); color: var(--ink); }
+.rep-n { margin: 0; font-size: 13.5px; color: var(--muted); }
+@media (max-width: 1020px) { .cs-feat-grid, .cs-snip-grid, .rev-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 660px) { .cs-feat-grid, .cs-snip-grid, .rev-grid, .rep-grid { grid-template-columns: 1fr; } .cs-card { padding: 20px; } }

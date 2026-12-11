@@ -124,7 +124,9 @@ def wordmark(link=True):
 def nav_items():
     items = [("/systems", "How it works")]
     if SHOW_RESULTS:
-        items.append(("/#results", "Results"))
+        items.append(("/#results", "Case studies"))
+        if PROOF.get("testimonials"):
+            items.append(("/#reviews", "Reviews"))
     items.append(("/about", "About"))
     if SHOW_INSIGHTS:
         items.append(("/insights", "Insights"))
@@ -179,7 +181,9 @@ def footer():
     ]
     company = [("/systems", "How it works"), ("/about", "About")]
     if SHOW_RESULTS:
-        company.insert(1, ("/#results", "Results"))
+        company.insert(1, ("/#results", "Case studies"))
+        if PROOF.get("testimonials"):
+            company.insert(2, ("/#reviews", "Reviews"))
     if SHOW_INSIGHTS:
         company.append(("/insights", "Insights"))
     company.append(("/contact", "Contact"))
@@ -346,32 +350,21 @@ def sec_head(eyebrow, hid, h_lines, lead=""):
 
 
 def micro_trust():
-    logos = PROOF.get("logos") or []
-    metrics = PROOF.get("metrics") or []
-    if logos:
-        imgs = "".join(f'<img src="{e(l["src"])}" alt="{e(l["name"])}" width="{l.get("width", 120)}" height="{l.get("height", 32)}" loading="lazy">' for l in logos[:6])
-        return f'<div class="micro-trust logos" aria-label="Teams we work with">{imgs}</div>'
-    if metrics:
-        ms = "".join(f'<li><b>{e(m["value"])}</b><span>{e(m["label"])}</span></li>' for m in metrics[:3])
-        return f'<ul class="micro-trust metrics">{ms}</ul>'
     items = "".join(f'<li>{icon(ic, 16, 2)}<span><b>{t}.</b> {d}</span></li>' for ic, t, d in C.PROMISES)
     return f'<ul class="micro-trust promises" aria-label="Core operating model">{items}</ul>'
 
 
 def proof_bar():
-    """Renders nothing unless proof.json has logos/metrics/testimonials."""
-    logos, metrics, tms = PROOF.get("logos") or [], PROOF.get("metrics") or [], PROOF.get("testimonials") or []
-    if not (logos or metrics or tms):
+    """Renders nothing unless proof.json has logos/metrics."""
+    logos, metrics = PROOF.get("logos") or [], PROOF.get("metrics") or []
+    if not (logos or metrics):
         return ""
     parts = ""
     if logos:
         parts += '<div class="pb-logos">' + "".join(f'<img src="{e(l["src"])}" alt="{e(l["name"])}" width="{l.get("width", 120)}" height="{l.get("height", 32)}" loading="lazy">' for l in logos) + "</div>"
     if metrics:
         parts += '<ul class="pb-metrics">' + "".join(f'<li><b>{e(m["value"])}</b><span>{e(m["label"])}</span></li>' for m in metrics[:4]) + "</ul>"
-    if tms:
-        t = tms[0]
-        parts += f'<figure class="pb-quote"><blockquote>“{e(t["quote"])}”</blockquote><figcaption>{e(t["name"])}, {e(t["role"])}, {e(t["company"])}</figcaption></figure>'
-    return f'<section class="proof-bar" aria-label="Proof"><div class="wrap">{parts}</div></section>'
+    return f'<section class="proof-bar" aria-label="Portfolio proof metrics"><div class="wrap">{parts}</div></section>'
 
 
 def core_offer_section():
@@ -494,29 +487,42 @@ def additional_capabilities_section():
 def results_section():
     if not SHOW_RESULTS:
         return ""
-    inner = ""
-    metrics, tms, cases = PROOF.get("metrics") or [], PROOF.get("testimonials") or [], [c for c in PROOF.get("case_studies") or [] if c.get("approved")][:3]
-    if HAS_PROOF:
-        if metrics:
-            inner += '<ul class="pb-metrics big">' + "".join(f'<li><b>{e(m["value"])}</b><span>{e(m["label"])}</span></li>' for m in metrics[:4]) + "</ul>"
-        if cases:
-            case_cards = []
-            for c in cases:
-                res = "".join(f'<li><b>{e(r["value"])}</b><span>{e(r["label"])}</span></li>' for r in c.get("results", []))
-                q = f'<blockquote>“{e(c["quote"])}”</blockquote>' if c.get("quote") else ""
-                case_cards.append(f'''<article class="card case reveal"><p class="case-ind">{e(c.get("industry", ""))}</p><h3 class="h3">{e(c["client"])}</h3>
-<p>{e(c["challenge"])}</p>{ticks([e(x) for x in c.get("built", [])])}<ul class="pb-metrics">{res}</ul>{q}</article>''')
-            inner += '<div class="cases-grid">' + "".join(case_cards) + '</div>'
-        if tms:
-            tm_cards = []
-            for t in tms:
-                vid_html = ""
-                if t.get("video_url"):
-                    poster = f'<img src="{e(t["video_poster"])}" alt="{e(t["name"])} video testimonial" loading="lazy">' if t.get("video_poster") else ""
-                    vid_html = f'<a class="tm-video" href="{e(t["video_url"])}" target="_blank" rel="noopener">{poster}<span class="tm-play">{icon("play", 18, 2)}Watch video testimonial</span></a>'
-                tm_cards.append(f'<figure class="card tm reveal">{vid_html}<blockquote>“{e(t["quote"])}”</blockquote><figcaption><b>{e(t["name"])}</b>{e(t["role"])}, {e(t["company"])}</figcaption></figure>')
-            inner += '<div class="tm-grid">' + "".join(tm_cards) + "</div>"
-        head = sec_head("Case studies &amp; testimonials", "results-h", ["Verified pipeline results", "for B2B sales teams."])
+    cases = [c for c in PROOF.get("case_studies") or [] if c.get("approved")]
+    if HAS_PROOF and cases:
+        featured = [c for c in cases if c.get("featured")]
+        snippets = [c for c in cases if not c.get("featured")]
+        cats = [
+            ("all", f"All ({len(cases)})"),
+            ("saas", "SaaS & Tech"),
+            ("services", "Services & Agencies"),
+            ("industrial", "Logistics, Industrial & E-Com"),
+        ]
+        filter_bar = '<div class="cs-filters" role="group" aria-label="Filter case studies by sector">' + "".join(
+            f'<button class="cs-filter{" is-active" if k == "all" else ""}" type="button" data-cs-filter="{k}" aria-pressed="{"true" if k == "all" else "false"}">{lbl}</button>'
+            for k, lbl in cats
+        ) + "</div>"
+
+        def render_card(c, is_feat=False):
+            cid = e(c.get("id") or re.sub(r"[^a-z0-9]+", "-", c["client"].lower()).strip("-"))
+            cat = e(c.get("category", "all"))
+            res = "".join(f'<li><b>{e(r["value"])}</b><span>{e(r["label"])}</span></li>' for r in c.get("results", []))
+            built = "".join(f'<li>{e(b)}</li>' for b in c.get("built", []))
+            note = f'<p class="cs-note"><b>Written note:</b> {e(c["note"])}</p>' if c.get("note") else ""
+            cls = "card cs-card cs-feat reveal" if is_feat else "card cs-card cs-snip reveal"
+            return f'''<article class="{cls}" id="cs-{cid}" data-cs-cat="{cat}">
+  <p class="case-ind">{e(c.get("industry", ""))}</p>
+  <h3 class="h3">{e(c["client"])}</h3>
+  <p class="cs-ch">{e(c["challenge"])}</p>
+  <ul class="cs-metrics">{res}</ul>
+  <ul class="cs-tags">{built}</ul>
+  {note}
+</article>'''
+
+        feat_html = '<div class="cs-feat-grid">' + "".join(render_card(c, True) for c in featured) + "</div>" if featured else ""
+        snip_html = '<div class="cs-snip-grid">' + "".join(render_card(c, False) for c in snippets) + "</div>" if snippets else ""
+        head = sec_head("Proof · Case studies", "results-h", [f"{len(cases)} client case studies.", "Verified outcomes & notes."],
+                        "Snippets from real outbound campaigns across the US, UK, India, and GCC—focused on qualified opportunities, SQLs, and pipeline impact.")
+        inner = f"{filter_bar}{feat_html}{snip_html}"
     else:
         head = sec_head("Results", "results-h", ["See a live workflow", "before you book."])
         photo = (f'<img class="f-photo" src="{e(FOUNDER["photo"])}" alt="{e(FOUNDER.get("photo_alt") or FOUNDER["name"])}" width="120" height="120" loading="lazy">'
@@ -529,6 +535,41 @@ def results_section():
         inner = f'''<div class="card founder-proof reveal">{photo}<div><h3 class="h3">{e(FOUNDER.get("name", ""))}</h3><p class="role">{e(FOUNDER.get("role", ""))}</p>{note}<div class="cta-row">{vid}{li}</div></div></div>'''
     return f'''<section class="section alt" id="results" aria-labelledby="results-h">
   <div class="wrap">{head}{inner}</div>
+</section>'''
+
+
+def reviews_section():
+    tms = PROOF.get("testimonials") or []
+    replies = PROOF.get("reply_notes") or []
+    if not (tms or replies):
+        return ""
+    tm_html = ""
+    if tms:
+        tm_cards = []
+        for t in tms:
+            vid_html = ""
+            if t.get("video_url"):
+                poster = f'<img src="{e(t["video_poster"])}" alt="{e(t["name"])} video testimonial" loading="lazy">' if t.get("video_poster") else ""
+                vid_html = f'<a class="tm-video" href="{e(t["video_url"])}" target="_blank" rel="noopener">{poster}<span class="tm-play">{icon("play", 18, 2)}Watch video testimonial</span></a>'
+            tag = f'<span class="rev-tag">{e(t["result_tag"])}</span>' if t.get("result_tag") else ""
+            tm_cards.append(f'<figure class="card tm rev-card reveal">{vid_html}{tag}<blockquote>“{e(t["quote"])}”</blockquote><figcaption><b>{e(t["name"])}</b><span>{e(t["role"])}, {e(t["company"])}</span></figcaption></figure>')
+        tm_html = '<div class="tm-grid rev-grid">' + "".join(tm_cards) + "</div>"
+    rep_html = ""
+    if replies:
+        rcards = "".join(
+            f'''<article class="card rep-card reveal">
+  <div class="rep-top"><span class="rep-src">{e(r["source"])}</span><span class="rep-badge">{e(r["tag"])}</span></div>
+  <p class="rep-q">“{e(r["quote"])}”</p>
+  <p class="rep-n">{e(r["note"])}</p>
+</article>''' for r in replies)
+        rep_html = f'''<div class="rep-block">
+  <h3 class="h4 rep-h">Verified prospect responses &amp; campaign notes</h3>
+  <div class="rep-grid">{rcards}</div>
+</div>'''
+    head = sec_head("Reviews", "reviews-h", ["Client reviews &amp;", "verified buyer notes."],
+                    "Written client reviews from our outbound delivery portfolio (SparqLabs / Tagthose GTM), alongside verified prospect replies from live campaigns.")
+    return f'''<section class="section" id="reviews" aria-labelledby="reviews-h">
+  <div class="wrap">{head}{tm_html}{rep_html}</div>
 </section>'''
 
 
@@ -746,6 +787,7 @@ def build_home():
 {comparison_section()}
 {trust_section()}
 {results_section()}
+{reviews_section()}
 {additional_capabilities_section()}
 {faq_section(faq)}
 {booking_section("home-form")}'''
