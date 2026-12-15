@@ -345,12 +345,12 @@ NOT_FIT = [
 COMPARE_COLS = ["Tagthose GTM", "Hiring more SDRs", "Traditional outbound setup"]
 def compare_rows(cfg):
     return [
-        ("Needs access to your CRM or internal data", ["No, never needed", "Yes", "Usually"]),
-        ("Outreach sent in your company's brand name", ["No, never", "Yes", "Often"]),
-        ("Primary domain exposure", ["None, separate outreach domains", "Your corporate domain", "Depends on setup"]),
-        ("SDR headcount & management overhead", ["None", "Recruiting, payroll, tools, coaching", "Varies"]),
-        ("Who handles booking & closing", ["Your AEs, on vetted SQLs", "Internal SDRs book for AEs", "Depends on the agency"]),
-        ("Commercial model", ["Pricing after a 20-min audit", "Fixed payroll, benefits, stack", "Retainer or scoped project"]),
+        ("Needs access to your CRM or internal data", ["No, never needed", "Yes", "Depends on the operating model."]),
+        ("Outreach sent in your company's brand name", ["No, never", "Yes", "Often yes."]),
+        ("Primary domain exposure", ["Isolated on separate outreach domains", "Uses your corporate domain", "Depends on domain configuration"]),
+        ("SDR headcount & management overhead", ["None — SQLs handed directly to your AEs", "Recruiting, payroll, tooling, and coaching", "Varies by internal management overhead"]),
+        ("Who handles booking & closing", ["Your AEs call, book, and close vetted SQLs", "Internal SDRs book for AEs", "Depends on team or agency workflow"]),
+        ("Commercial model", ["Pricing after a 20-min audit.", "Fixed payroll, benefits, and stack", "Retainer or scoped engagement"]),
     ]
 
 # ---------------------------------------------------------------- FAQ (homepage). None = TODO, omitted until filled.
