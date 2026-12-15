@@ -187,7 +187,7 @@ ACCOUNTS = {
             "Outreach runs under a separate, neutral brand, never as Formidium.",
             "Your referral partners (lawyers, auditors) and inbound stay exactly as they are.",
         ],
-        offer=dict(sqls=40, unit="SQLs", acv=17000, acv_label="Annual revenue per client (our estimate, method below)",
+        offer=dict(sqls=40, unit="SQLs", acv=17000, acv_label="Annual revenue per client (our estimate)",
                    value_label="Year-1 revenue",
                    ltv_years=4,
                    method="~$450/month per fund entity × about 3 funds per client (2,250 funds ÷ 700+ clients) ≈ $17K a year per client.",
