@@ -1166,7 +1166,7 @@ def build_account(slug, a):
     <h1 class="h1 acct-h1" id="acct-h">{e(a["h1"])}</h1>
     <p class="lead">{e(a["lead"])}</p>
     <div class="cta-row"><a class="btn btn-primary" href="#book" data-cta="acct-hero" data-cta-label="Book a 20-min call">Book a 20-min call{ARR}</a><a class="btn btn-ghost" href="#plan">See the plan</a></div>
-    <ul class="acct-chips"><li>{icon("lock", 15)}No CRM or data access</li><li>{icon("shield", 15)}Separate, neutral brand</li><li>{icon("users", 15)}SQLs straight to your AEs</li><li>{icon("calendar", 15)}{e(summary)}</li></ul>
+    <ul class="acct-chips"><li>{icon("lock", 15)}No CRM or data access</li><li>{icon("shield", 15)}Separate, neutral brand</li><li>{icon("users", 15)}{e(a.get("chip3", "SQLs straight to your AEs"))}</li><li>{icon("calendar", 15)}{e(summary)}</li></ul>
   </div>
 </section>
 <section class="section" aria-labelledby="st-h"><div class="wrap acct-two">
@@ -1196,7 +1196,7 @@ def build_account(slug, a):
 {proof_sec}
 <section class="section tight" aria-labelledby="src-h"><div class="wrap"><h2 class="h4" id="src-h">Sources we read</h2><ol class="acct-sources">{sources}</ol></div></section>
 <section class="section alt" id="book" aria-labelledby="bk-h"><div class="wrap acct-two">
-  <div>{sec_head("Next step", "bk-h", ["15–20 minutes.", "We walk your sales lead through it."])}<p class="lead">Tell us who should be on the call. We will bring this plan and redo the math with your real numbers.</p></div>
+  <div>{sec_head("Next step", "bk-h", ["15–20 minutes.", a.get("next_h", "We walk your sales lead through it.")])}<p class="lead">Tell us who should be on the call. We will bring this plan and redo the math with your real numbers.</p></div>
   <div class="lp-form-card">{lead_form(fid, step1_only=True, submit_label="Book a 20-min call")}</div>
 </div></section>'''
     write("/for/" + slug, a["title"], a["desc"], body, noindex=True, lp="Book a 20-min call", og="home", has_form=True)
