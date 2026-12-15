@@ -99,7 +99,7 @@ def cta_secondary(loc, cls="btn btn-ghost", on_home=False, href=None):
     if vid:
         return (f'<a class="{cls}" href="{e(vid)}" target="_blank" rel="noopener" data-cta="{loc}" '
                 f'data-cta-label="{C.SECONDARY_CTA}">{icon("play", 17, 2)}{C.SECONDARY_CTA}</a>')
-    dest = href or ("#brand-insulation" if on_home else "/systems#brand-insulation")
+    dest = href or ("#how-it-works" if on_home else "/systems#brand-insulation")
     is_anchor = dest.startswith("#")
     return f'<a class="{cls}" href="{dest}" data-cta="{loc}" data-cta-label="{C.SECONDARY_CTA}">{C.SECONDARY_CTA}{ARR_DOWN if is_anchor else ARR}</a>'
 
@@ -139,7 +139,7 @@ def header(active):
         ("/services/omnichannel", "linkedin", "LinkedIn Outbound", "Decision-maker outreach outside your corporate profiles."),
         ("/services/outbound-infrastructure", "mail", "Email Outbound", "Isolated outbound domains—never your primary domain."),
         ("/#brand-insulation", "shield", "Brand Insulation", "Separate operating entity and neutral brand identity."),
-        ("/#additional-capabilities", "layers", "Additional Capabilities", "Reply routing, RevOps, and infrastructure once scoped."),
+        ("/services#additional-capabilities", "layers", "Additional Capabilities", "Reply routing, RevOps, and infrastructure once scoped."),
     ]
     svc = "".join(f'<li><a href="{h}"{cur(h)}>{icon(ic, 16)}<span><b>{t}</b><small>{d}</small></span></a></li>' for h, ic, t, d in dd_items)
     rest = "".join(f'<li><a href="{h}"{cur(h)}>{t}</a></li>' for h, t in nav_items())
@@ -174,10 +174,10 @@ def lp_header(label):
 
 def footer():
     outbound = [
-        ("/#core-offer", "LinkedIn Outbound"),
-        ("/#core-offer", "Email Outbound"),
+        ("/services/omnichannel", "LinkedIn Outbound"),
+        ("/services/outbound-infrastructure", "Email Outbound"),
         ("/#brand-insulation", "Brand Insulation"),
-        ("/#additional-capabilities", "Additional Capabilities"),
+        ("/services#additional-capabilities", "Additional Capabilities"),
     ]
     company = [("/systems", "How it works"), ("/about", "About")]
     if SHOW_RESULTS:
@@ -349,7 +349,10 @@ def sec_head(eyebrow, hid, h_lines, lead=""):
     return f'''<div class="sec-head reveal"><span class="eyebrow">{eyebrow}</span><h2 class="h2" id="{hid}">{lines(*h_lines)}</h2>{lead_html}</div>'''
 
 
-def micro_trust():
+def micro_trust(compact=False):
+    if compact:
+        items = "".join(f'<li>{icon(ic, 16, 2)}<span>{t}</span></li>' for ic, t, _d in C.PROMISES)
+        return f'<ul class="micro-trust promises compact" aria-label="Core operating model">{items}</ul>'
     items = "".join(f'<li>{icon(ic, 16, 2)}<span><b>{t}.</b> {d}</span></li>' for ic, t, d in C.PROMISES)
     return f'<ul class="micro-trust promises" aria-label="Core operating model">{items}</ul>'
 
@@ -384,36 +387,6 @@ def core_offer_section():
 </section>'''
 
 
-def enterprise_gtm_section(sid="enterprise-gtm"):
-    cards = []
-    for i, st in enumerate(C.ENTERPRISE_GTM_STAGES):
-        sigs = ""
-        if st.get("signals"):
-            pills = "".join(f'<span>{s}</span>' for s in st["signals"])
-            sigs = f'<div class="gtm-signals" aria-label="Buying signals tracked">{pills}</div>'
-        span_cls = " gtm-wide" if i >= 3 else ""
-        cards.append(f'''<li class="card gtm-stage{span_cls} reveal">
-  <div class="gtm-top"><span class="gtm-badge">{st["stage"]}</span><span class="ico">{icon(st["icon"], 20)}</span></div>
-  <h3 class="h3">{st["title"]}</h3>
-  <p class="gtm-sum">{st["summary"]}</p>
-  {sigs}
-  {ticks(st["points"])}
-</li>''')
-    return f'''<section class="section alt" id="{sid}" aria-labelledby="{sid}-h">
-  <div class="wrap">
-    {sec_head("Enterprise GTM strategy", sid + "-h", ["How We Build Pipeline ", "for Enterprise Sales Teams"], "Tagthose GTM generates and qualifies additional pipeline across five stages—while your existing sales team handles initial conversations, booking, and closing.")}
-    <ol class="gtm-stages">{"".join(cards)}</ol>
-    <div class="gtm-handoff-banner reveal">
-      <div>
-        <span class="eyebrow eyebrow-light">Clear division of responsibility</span>
-        <p class="gtm-banner-t">Tagthose GTM generates and qualifies additional pipeline. Your AEs handle conversations, booking, and closing.</p>
-      </div>
-      {cta("enterprise-gtm", cls="btn btn-light")}
-    </div>
-  </div>
-</section>'''
-
-
 def problem_section():
     cards = "".join(
         f'''<article class="card problem-card reveal"><div class="demo" aria-hidden="true">{problem_demo(k)}</div>
@@ -444,13 +417,23 @@ def process_section(sid="how-it-works"):
         for i, (ic, t, d, o) in enumerate(C.PROCESS))
     return f'''<section class="section" id="{sid}" aria-labelledby="{sid}-h">
   <div class="wrap">
-    {sec_head("Five-stage pipeline", sid + "-h", ["How We Build Pipeline ", "for Enterprise Sales Teams"], "ICP Research → Signal-Based Prospecting → LinkedIn + Email Outreach → Qualified SQLs → Handoff to Your AEs.")}
+    {sec_head("Five-stage pipeline", sid + "-h", ["Five stages,", "one handoff to your AEs."], "ICP Research → Signal-Based Prospecting → LinkedIn + Email Outreach → Qualified SQLs → Handoff to Your AEs.")}
     <ol class="process5">{steps}</ol>
   </div>
 </section>'''
 
 
-def services_grid(heading=True):
+def services_grid(heading=True, extras_only=False):
+    core = {"omnichannel", "outbound-infrastructure"}
+    items = [x for x in C.SERVICES if not (extras_only and x["slug"] in core)]
+    if extras_only:
+        cards = "".join(
+            f'''<li class="svc-card reveal"><span class="ico">{icon(s["icon"], 20)}</span><h3 class="h4"><a href="/services/{s["slug"]}">{s["short"]}</a></h3><p>{s["outcome"]}</p><span class="link-arrow" aria-hidden="true">View details{ARR}</span></li>'''
+            for s in items)
+        head = sec_head("Supporting capabilities", "cap-h", ["Additional capabilities,", "available once we understand your setup."], "We lead with LinkedIn + email outbound. These come in only if your setup needs them.")
+        return f'''<section class="section" id="additional-capabilities" aria-labelledby="cap-h">
+  <div class="wrap">{head}<ul class="svc-grid">{cards}</ul></div>
+</section>'''
     cards = "".join(
         f'''<li class="svc-card reveal"><span class="ico">{icon(s["icon"], 20)}</span><h3 class="h4"><a href="/services/{s["slug"]}">{s["short"]}</a></h3><p>{s["outcome"]}</p><span class="link-arrow" aria-hidden="true">View details{ARR}</span></li>'''
         for s in C.SERVICES)
@@ -460,31 +443,7 @@ def services_grid(heading=True):
 </section>'''
 
 
-def additional_capabilities_section():
-    mins = CFG.get("AUDIT_MINUTES") or 20
-    cards = "".join(
-        f'''<li class="svc-card reveal"><span class="ico">{icon(c["icon"], 20)}</span><h3 class="h4"><a href="{c["href"]}">{c["name"]}</a></h3><p>{c["outcome"]}</p><span class="link-arrow" aria-hidden="true">View capability{ARR}</span></li>'''
-        for c in C.ADDITIONAL_CAPABILITIES)
-    m = CFG["ENGAGEMENTS"][0]
-    eng = f'''<article class="card eng featured eng-single reveal">
-  <div>
-    <span class="eyebrow eyebrow-light">Primary offer</span>
-    <h3 class="h3">{e(m["name"])}</h3>
-    <p>{e(m["for"])}</p>
-    <p class="price"><b>Pricing after a {mins}-min audit.</b></p>
-  </div>
-  <div>{ticks([e(x) for x in m["includes"]])}<div class="eng-cta">{cta("engagement", cls="btn btn-light")}</div></div>
-</article>'''
-    return f'''<section class="section" id="additional-capabilities" aria-labelledby="cap-h">
-  <div class="wrap">
-    {sec_head("Secondary capabilities", "cap-h", ["Additional Capabilities —", "Available Once We Understand Your Setup"], "Our primary offer is exclusively LinkedIn + Email Outbound. Once we understand your setup, we can also support these capabilities if needed.")}
-    <ul class="svc-grid cap-grid">{cards}</ul>
-    <div class="eng-wrap">{eng}</div>
-  </div>
-</section>'''
-
-
-def results_section():
+def results_section(home=False):
     if not SHOW_RESULTS:
         return ""
     cases = [c for c in PROOF.get("case_studies") or [] if c.get("approved")]
@@ -523,6 +482,11 @@ def results_section():
         head = sec_head("Proof · Case studies", "results-h", [f"{len(cases)} client case studies.", "Verified outcomes & notes."],
                         "Snippets from real outbound campaigns across the US, UK, India, and GCC—focused on qualified opportunities, SQLs, and pipeline impact.")
         inner = f"{filter_bar}{feat_html}{snip_html}"
+        if home:
+            head = sec_head("Results", "results-h", ["Real pipeline from", "real outbound programmes."],
+                            f"{len(featured)} featured case studies below. {len(cases)} in total across the US, UK, India and the GCC.")
+            more = f'<details class="cs-more"><summary><span>See all {len(cases)} case studies</span>{icon("chev", 16, 2.2)}</summary>{filter_bar}{snip_html}{reply_notes_block()}</details>' if snippets else ""
+            inner = f"{feat_html}{more}{reviews_block()}"
     else:
         head = sec_head("Results", "results-h", ["See a live workflow", "before you book."])
         photo = (f'<img class="f-photo" src="{e(FOUNDER["photo"])}" alt="{e(FOUNDER.get("photo_alt") or FOUNDER["name"])}" width="120" height="120" loading="lazy">'
@@ -536,6 +500,28 @@ def results_section():
     return f'''<section class="section alt" id="results" aria-labelledby="results-h">
   <div class="wrap">{head}{inner}</div>
 </section>'''
+
+
+def reply_notes_block():
+    replies = PROOF.get("reply_notes") or []
+    if not replies:
+        return ""
+    cards = "".join(
+        f'''<article class="card rep-card"><div class="rep-top"><span class="rep-src">{e(r["source"])}</span><span class="rep-badge">{e(r["tag"])}</span></div>
+<p class="rep-q">“{e(r["quote"])}”</p><p class="rep-n">{e(r["note"])}</p></article>''' for r in replies)
+    return f'<div class="rep-block"><h3 class="h4 rep-h">Verified prospect responses &amp; campaign notes</h3><div class="rep-grid">{cards}</div></div>'
+
+
+def reviews_block():
+    """Client testimonials only, for the merged home Results section."""
+    tms = PROOF.get("testimonials") or []
+    if not tms:
+        return ""
+    cards = "".join(
+        f'<figure class="card tm rev-card reveal">{(f'<span class="rev-tag">{e(t["result_tag"])}</span>') if t.get("result_tag") else ""}'
+        f'<blockquote>“{e(t["quote"])}”</blockquote><figcaption><b>{e(t["name"])}</b><span>{e(t["role"])}, {e(t["company"])}</span></figcaption></figure>'
+        for t in tms)
+    return f'<div class="rev-home" id="reviews"><h3 class="sub-h reveal">What clients say</h3><div class="rev-grid rev-n{len(tms)}">{cards}</div></div>'
 
 
 def reviews_section():
@@ -630,6 +616,82 @@ def faq_section(items, heading=("Straight answers", "before you book."), sid="fa
   <div class="wrap faq-wrap">
     {sec_head("FAQ", sid + "-h", list(heading))}
     <div class="faq reveal">{qs}</div>
+  </div>
+</section>'''
+
+# ---------------------------------------------------------------- home-only merged sections (9-section story)
+def home_how_section():
+    """Stages (one line each) + Brand Insulation block. Replaces enterprise-gtm + trust on home."""
+    steps = "".join(
+        f'<li class="hw-step reveal"><span class="hw-n">{i + 1:02d}</span><span class="ico">{icon(st["icon"], 20)}</span>'
+        f'<h3 class="h4">{st["title"]}</h3><p>{st["summary"]}</p></li>'
+        for i, st in enumerate(C.ENTERPRISE_GTM_STAGES))
+    ins = "".join(f'<li>{icon(ic, 20, 1.8)}<div><h4>{t}</h4><p>{d}</p></div></li>' for ic, t, d in C.TRUST_HOME)
+    return f'''<section class="section alt" id="how-it-works" aria-labelledby="how-h">
+  <div class="wrap">
+    {sec_head("How it works", "how-h", ["Five stages.", "Your AEs only see the last one."], "We research, prospect, reach out and qualify. Your AEs get the SQL and run the sales conversation.")}
+    <ol class="hw-steps">{steps}</ol>
+    <div class="ins-block reveal" id="brand-insulation">
+      <div class="ins-head">
+        <span class="eyebrow eyebrow-light">Brand insulation</span>
+        <h3 class="h3">Your name, domain and data stay out of it.</h3>
+        <p>Outreach runs through a separate entity on separate domains. We never need your CRM.</p>
+        <div class="cta-row">{cta("how-it-works", cls="btn btn-light")}<a class="link-arrow light" href="/systems#brand-insulation">See the full architecture{ARR}</a></div>
+      </div>
+      <ul class="ins-list">{ins}</ul>
+    </div>
+    <p class="disclaimer">{icon("info", 16)}<span>{C.DISCLAIMER}</span></p>
+  </div>
+</section>'''
+
+
+def home_get_section():
+    """Core offer (LinkedIn + email) and the 4-phase timeline in one section."""
+    cards = "".join(
+        f'''<article class="card core-card reveal">
+  <div class="core-top"><span class="ico">{icon(c["icon"], 20)}</span><h3 class="h3">{c["name"]}</h3></div>
+  <p class="core-out">{c["outcome"]}</p>
+  {ticks(c["points"])}
+  <div class="core-foot"><a class="link-arrow" href="{c["href"]}">How this channel runs{ARR}</a></div>
+</article>''' for c in C.CORE_OFFER)
+    cols = "".join(
+        f'<li class="tl-col reveal"><span class="tl-when">{e(t["when"])}</span><h3 class="h4">{e(t["title"])}</h3>{ticks([e(x) for x in t["items"]])}</li>'
+        for t in CFG.get("TIMELINE", []))
+    return f'''<section class="section" id="what-you-get" aria-labelledby="get-h">
+  <div class="wrap">
+    {sec_head("What you get", "get-h", ["LinkedIn + email outbound.", "Measured in SQLs."], "One offer, two channels, run end to end outside your stack.")}
+    <div class="core-grid" id="core-offer">{cards}</div>
+    <h3 class="sub-h reveal">What happens, phase by phase</h3>
+    <ol class="timeline">{cols}</ol>
+  </div>
+</section>'''
+
+
+def home_who_section():
+    cards = ""
+    for ic, tag, t, pts in C.audience(MIN):
+        cards += f'''<article class="card aud reveal"><span class="ico">{icon(ic, 20)}</span><h3 class="h4">{t}</h3>{ticks(pts)}</article>'''
+    nf = "".join(f'<li>{icon("x", 16, 2.4)}<span>{x}</span></li>' for x in C.NOT_FIT)
+    rows = C.compare_rows(CFG)
+    cols = C.COMPARE_COLS
+    head = "".join(f'<th scope="col"{" class=\"hl\"" if i == 0 else ""}>{c}</th>' for i, c in enumerate(cols))
+    body = ""
+    for label, vals in rows:
+        cells = ""
+        for i, v in enumerate(vals):
+            cls = ' class="hl"' if i == 0 else ""
+            mark = f'<span class="yes">{icon("check", 16, 2.4)}</span>' if i == 0 else ""
+            cells += f'<td{cls} data-l="{cols[i]}">{mark}<span>{v}</span></td>'
+        body += f'<tr><th scope="row">{label}</th>{cells}</tr>'
+    return f'''<section class="section alt" id="who" aria-labelledby="who-h">
+  <div class="wrap">
+    {sec_head("Who it's for", "who-h", ["Companies with an SDR team that want more pipeline", "without more headcount or brand risk."], f"B2B companies with {MIN}–2,000 employees and a 5–10 person SDR team.")}
+    <div class="aud-grid">{cards}</div>
+    <div class="card notfit reveal"><h3 class="h4">Not a fit if…</h3><ul class="nf-list">{nf}</ul></div>
+    <h3 class="sub-h reveal" id="compare">How it compares</h3>
+    <div class="cmp-table cmp4 cmp3 reveal"><table>
+      <caption class="sr-only">Tagthose GTM compared with hiring more SDRs and a traditional outbound setup</caption>
+      <thead><tr><td></td>{head}</tr></thead><tbody>{body}</tbody></table></div>
   </div>
 </section>'''
 
@@ -736,61 +798,29 @@ def hero_h1():
             'if(k&&v[k]){h.textContent=v[k];}else{k=h.getAttribute("data-default");}window.dataLayer.push({event:"hero_variant",hero_variant:k});}catch(e){}})(document.getElementById("hero-h"));</script>')
 
 
-def marquee():
-    items = [
-        ("target", "ICP research"),
-        ("trend", "Signal-based prospecting"),
-        ("linkedin", "LinkedIn outbound"),
-        ("mail", "Email outbound"),
-        ("shield", "Brand Insulation"),
-        ("lock", "No CRM access"),
-        ("building", "Separate neutral brand"),
-        ("server", "Separate outreach domains"),
-        ("eye", "Qualified SQLs"),
-        ("users", "Handoff to Your AEs"),
-    ]
-    row = "".join(f'<span>{icon(i, 16)}{t}</span>' for i, t in items)
-    hidden = row.replace("<span>", '<span aria-hidden="true">')
-    return f'''<div class="marquee" aria-label="How the insulated SQL engine works"><p class="marquee-label">Built for growth-stage &amp; enterprise B2B sales teams</p>
-<div class="marquee-track">{row}{hidden}</div></div>'''
-
-
 def build_home():
     hero = f'''<section class="hero" aria-labelledby="hero-h">
   <div class="wrap hero-grid">
     <div class="hero-copy">
       <span class="eyebrow">For growth-stage and enterprise B2B teams that already have a sales team.</span>
       {hero_h1()}
-      <p class="lead hero-sub">Tagthose GTM builds additional outbound pipeline for established B2B sales teams through LinkedIn and email outreach—operating independently from your primary brand, domain, CRM, and internal data. Qualified leads go directly to your Account Executives to call, book, and close.</p>
-      <div class="cta-row">{cta("hero")}{cta_secondary("hero-secondary", on_home=True)}</div>
-      {micro_trust()}
+      <p class="lead hero-sub">{C.HERO_SUB}</p>
+      <div class="cta-row">{cta("hero")}{cta_secondary("hero-secondary", cls="btn btn-text", on_home=True)}</div>
+      {micro_trust(compact=True)}
     </div>
     {hero_os()}
   </div>
-  <div class="wrap">{marquee()}</div>
 </section>'''
     faq = C.faq_items(C.home_faq(CFG))
-    after_proc = cta_block(
-        "after-process",
-        "Add qualified pipeline without exposing your brand or adding SDRs.",
-        f"Start with a {CFG.get('AUDIT_MINUTES') or 20}-minute audit of your ICP, SDR coverage, and AE capacity.",
-        on_home=True,
-    )
     body = f'''{hero}
 {proof_bar()}
-{core_offer_section()}
-{enterprise_gtm_section()}
 {problem_section()}
-{what_you_get()}
-{after_proc}
-{audience_section()}
-{comparison_section()}
-{trust_section()}
-{results_section()}
-{reviews_section()}
-{additional_capabilities_section()}
+{home_how_section()}
+{home_get_section()}
+{home_who_section()}
+{results_section(home=True)}
 {faq_section(faq)}
-{booking_section("home-form")}'''
+{booking_section("home-form", lead=C.BOOKING_LEAD)}'''
     write("/", "Enterprise AE Pipeline Without Brand Risk | Tagthose GTM",
           "Additional LinkedIn and email outbound pipeline under a separate neutral brand—qualified SQLs passed directly to your AEs with zero CRM access.",
           body, ld=[faq_ld(faq)], og="home", has_form=True)
@@ -815,7 +845,7 @@ def build_services_index():
     body = redirect + page_hero(trail, "Outbound", ["LinkedIn and email outbound.", "Zero brand exposure."],
                                 "Our primary offer delivers vetted SQLs to your AEs via LinkedIn and email under a separate, neutral brand—with supporting capabilities available once we understand your setup.") + f'''
 {core_offer_section()}
-{services_grid(heading=True)}
+{services_grid(extras_only=True)}
 {process_section()}
 {booking_section("services-form")}'''
     write("/services", "LinkedIn & Email Outbound Services | Tagthose GTM",

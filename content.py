@@ -50,7 +50,11 @@ POSITIONING = (
 )
 
 PRIMARY_CTA = "Book a 20-min pipeline audit"
-SECONDARY_CTA = "See how brand insulation works"
+BOOKING_LEAD = "Twenty minutes. We look at your ICP, SDR coverage and AE capacity, then tell you honestly whether this fits."
+SECONDARY_CTA = "See how it works"
+
+# Hero sub-headline: one idea per clause, ~25 words (was 52).
+HERO_SUB = "We run LinkedIn and email outbound under a separate, neutral brand. Qualified SQLs go straight to your AEs. No CRM access, no extra SDR headcount."
 
 # Mandatory three hero value propositions.
 PROMISES = [
@@ -341,12 +345,12 @@ NOT_FIT = [
 COMPARE_COLS = ["Tagthose GTM", "Hiring more SDRs", "Traditional outbound setup"]
 def compare_rows(cfg):
     return [
-        ("Needs access to your CRM or internal data", ["NO", "Yes", "Depends on the operating model."]),
-        ("Outreach sent in your company's brand name", ["NO", "Yes", "Often YES."]),
-        ("Primary domain exposure", ["Isolated on separate outreach domains", "Uses your corporate domain", "Depends on domain configuration"]),
-        ("SDR headcount & management overhead", ["None — SQLs handed directly to your AEs", "Recruiting, payroll, tooling, and coaching", "Varies by internal management overhead"]),
-        ("Who handles booking & closing", ["Your AEs call, book, and close vetted SQLs", "Internal SDRs book for AEs", "Depends on team or agency workflow"]),
-        ("Commercial model", ["Pricing after a 20-min audit.", "Fixed payroll, benefits, and stack", "Retainer or scoped engagement"]),
+        ("Needs access to your CRM or internal data", ["No, never needed", "Yes", "Usually"]),
+        ("Outreach sent in your company's brand name", ["No, never", "Yes", "Often"]),
+        ("Primary domain exposure", ["None, separate outreach domains", "Your corporate domain", "Depends on setup"]),
+        ("SDR headcount & management overhead", ["None", "Recruiting, payroll, tools, coaching", "Varies"]),
+        ("Who handles booking & closing", ["Your AEs, on vetted SQLs", "Internal SDRs book for AEs", "Depends on the agency"]),
+        ("Commercial model", ["Pricing after a 20-min audit", "Fixed payroll, benefits, stack", "Retainer or scoped project"]),
     ]
 
 # ---------------------------------------------------------------- FAQ (homepage). None = TODO, omitted until filled.

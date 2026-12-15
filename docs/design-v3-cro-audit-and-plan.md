@@ -86,3 +86,32 @@ Card · section head · tick list · comparison table · step track · FAQ accor
 
 ## 5. Not touched
 Three PROMISES (word for word) · H1 variants and `?hv=` mechanism · proof.json · ROI maths in accounts.py · `/for/*` noindex, out of nav and sitemap · robots, sitemap, JSON-LD, OG, vercel.json · no new dependencies, fonts or CDNs · `main` and production.
+
+---
+
+## 6. Done in pass 1 (theme unchanged)
+
+| | Before | After |
+|---|---|---|
+| Home sections | 13 + proof bar + marquee + CTA band | 9 |
+| Home height, desktop | 15,540 px | 9,657 px (−38%) |
+| Home height, mobile | 29,685 px | 17,765 px (−40%) |
+| Hero sub-headline | 52 words | 26 words |
+| style.css | 92.9 KB | 81.6 KB (16.9 KB gzipped); 60 KB not reached |
+| Console errors / horizontal overflow / broken internal links | 0 / 0 / – | 0 / 0 / 0 |
+
+### UX rules applied, and where they come from
+- **Cut what people skip.** Eye-tracking shows people scan in an F shape or a "layer cake" (headings first). So every section now leads with a short, specific heading, and lead text is one sentence. ([NN/g F-pattern](https://www.nngroup.com/articles/F-shaped-pattern-reading-web-content/), [NN/g layer-cake](https://www.nngroup.com/articles/layer-cake-pattern-scanning/))
+- **Line length.** Body and lead text are capped at about 62 characters per line. The recommended range is 50–75 ([Baymard](https://baymard.com/blog/line-length-readability)), and WCAG 1.4.8 sets a ceiling of 80.
+- **Less eye strain.** The background stays off-white (#fafafa), with dark ink text and grey only for secondary text. The research blames screen glare more than black text ([APCA discussion](https://www.github.com/Myndex/SAPC-APCA/discussions/111), [PubMed: polarity study](https://pubmed.ncbi.nlm.nih.gov/28166901/)). I did not switch text to light grey.
+- **No moving things next to the headline.** The hero pipeline used to loop forever, with a blinking dot, two floating chips and a flowing line. It now plays through once (about 5 seconds) and stops on "Complete". Motion is 220 ms and switches off when the visitor's system asks for reduced motion.
+- **One main action per view.** The hero has one filled button. The second link is now plain text, so the two don't compete. The guidance here is mostly practitioner opinion, so this is a reasonable default to A/B test, not a proven rule.
+- **Show the full proof only when asked.** Results shows 3 featured case studies. The other 12 and the prospect replies sit behind "See all 15 case studies".
+- **Tap targets ≥ 44 px** on links, filters, FAQ rows and footer links (WCAG 2.5.5).
+- **The form never fakes success.** With no `FORM_ENDPOINT`: if `CONTACT_EMAIL` is set, the form opens a prefilled email; if not, it says plainly that nothing was sent.
+
+### Still open (need Nish)
+1. `CONTACT_EMAIL` is still empty, so the form currently shows "not sent". This is honest, but it still loses the lead.
+2. The featured case studies still show reply and opportunity counts (proof.json is locked).
+3. Account pages say **$20K/month × 3 = $60K**. The call brief said **$10K for the 3 months**. One of them is wrong.
+4. Hero H1 variants are in Title Case ("Pipeline for Your AEs."). Sentence case reads calmer, but these are locked config values.
