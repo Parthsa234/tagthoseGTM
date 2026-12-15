@@ -484,9 +484,9 @@ def results_section(home=False):
         inner = f"{filter_bar}{feat_html}{snip_html}"
         if home:
             head = sec_head("Results", "results-h", ["Real pipeline from", "real outbound programmes."],
-                            f"{len(featured)} featured case studies below. {len(cases)} in total across the US, UK, India and the GCC.")
-            more = f'<details class="cs-more"><summary><span>See all {len(cases)} case studies</span>{icon("chev", 16, 2.2)}</summary>{filter_bar}{snip_html}{reply_notes_block()}</details>' if snippets else ""
-            inner = f"{feat_html}{more}{reviews_block()}"
+                            f"{len(cases)} case studies from real outbound campaigns across the US, UK, India and the GCC, focused on qualified opportunities, SQLs and pipeline impact.")
+            more = f'<h3 class="sub-h reveal">More client case studies</h3>{filter_bar}{snip_html}' if snippets else ""
+            inner = f"{feat_html}{reviews_block()}{more}{reply_notes_block()}"
     else:
         head = sec_head("Results", "results-h", ["See a live workflow", "before you book."])
         photo = (f'<img class="f-photo" src="{e(FOUNDER["photo"])}" alt="{e(FOUNDER.get("photo_alt") or FOUNDER["name"])}" width="120" height="120" loading="lazy">'
@@ -622,9 +622,13 @@ def faq_section(items, heading=("Straight answers", "before you book."), sid="fa
 # ---------------------------------------------------------------- home-only merged sections (9-section story)
 def home_how_section():
     """Stages (one line each) + Brand Insulation block. Replaces enterprise-gtm + trust on home."""
+    def sig(st):
+        if not st.get("signals"):
+            return ""
+        return '<div class="gtm-signals" aria-label="Buying signals tracked">' + "".join(f"<span>{x}</span>" for x in st["signals"]) + "</div>"
     steps = "".join(
-        f'<li class="hw-step reveal"><span class="hw-n">{i + 1:02d}</span><span class="ico">{icon(st["icon"], 20)}</span>'
-        f'<h3 class="h4">{st["title"]}</h3><p>{st["summary"]}</p></li>'
+        f'''<li class="hw-step reveal"><div class="hw-left"><span class="hw-n">Stage {i + 1}</span><span class="ico">{icon(st["icon"], 20)}</span>
+<div><h3 class="h4">{st["title"]}</h3><p>{st["summary"]}</p></div></div><div class="hw-right">{ticks(st["points"])}{sig(st)}</div></li>'''
         for i, st in enumerate(C.ENTERPRISE_GTM_STAGES))
     ins = "".join(f'<li>{icon(ic, 20, 1.8)}<div><h4>{t}</h4><p>{d}</p></div></li>' for ic, t, d in C.TRUST_HOME)
     return f'''<section class="section alt" id="how-it-works" aria-labelledby="how-h">
@@ -670,7 +674,7 @@ def home_get_section():
 def home_who_section():
     cards = ""
     for ic, tag, t, pts in C.audience(MIN):
-        cards += f'''<article class="card aud reveal"><span class="ico">{icon(ic, 20)}</span><h3 class="h4">{t}</h3>{ticks(pts)}</article>'''
+        cards += f'''<article class="card aud reveal"><span class="ico">{icon(ic, 20)}</span><p class="tagline">{tag}</p><h3 class="h4">{t}</h3>{ticks(pts)}</article>'''
     nf = "".join(f'<li>{icon("x", 16, 2.4)}<span>{x}</span></li>' for x in C.NOT_FIT)
     rows = C.compare_rows(CFG)
     cols = C.COMPARE_COLS
@@ -685,7 +689,7 @@ def home_who_section():
         body += f'<tr><th scope="row">{label}</th>{cells}</tr>'
     return f'''<section class="section alt" id="who" aria-labelledby="who-h">
   <div class="wrap">
-    {sec_head("Who it's for", "who-h", ["Companies with an SDR team that want more pipeline", "without more headcount or brand risk."], f"B2B companies with {MIN}–2,000 employees and a 5–10 person SDR team.")}
+    {sec_head("Who it's for", "who-h", ["Companies with an SDR team that want more pipeline", "without more headcount or brand risk."], f"Built for growth-stage and enterprise B2B companies ({MIN}–2,000 employees) with approximately 5–10 existing SDRs and established B2B sales operations.")}
     <div class="aud-grid">{cards}</div>
     <div class="card notfit reveal"><h3 class="h4">Not a fit if…</h3><ul class="nf-list">{nf}</ul></div>
     <h3 class="sub-h reveal" id="compare">How it compares</h3>
@@ -798,6 +802,51 @@ def hero_h1():
             'if(k&&v[k]){h.textContent=v[k];}else{k=h.getAttribute("data-default");}window.dataLayer.push({event:"hero_variant",hero_variant:k});}catch(e){}})(document.getElementById("hero-h"));</script>')
 
 
+def additional_capabilities_section():
+    mins = CFG.get("AUDIT_MINUTES") or 20
+    cards = "".join(
+        f'''<li class="svc-card reveal"><span class="ico">{icon(c["icon"], 20)}</span><h3 class="h4"><a href="{c["href"]}">{c["name"]}</a></h3><p>{c["outcome"]}</p><span class="link-arrow" aria-hidden="true">View capability{ARR}</span></li>'''
+        for c in C.ADDITIONAL_CAPABILITIES)
+    m = CFG["ENGAGEMENTS"][0]
+    eng = f'''<article class="card eng featured eng-single reveal">
+  <div>
+    <span class="eyebrow eyebrow-light">Primary offer</span>
+    <h3 class="h3">{e(m["name"])}</h3>
+    <p>{e(m["for"])}</p>
+    <p class="price"><b>Pricing after a {mins}-min audit.</b></p>
+  </div>
+  <div>{ticks([e(x) for x in m["includes"]])}<div class="eng-cta">{cta("engagement", cls="btn btn-light")}</div></div>
+</article>'''
+    return f'''<section class="section" id="additional-capabilities" aria-labelledby="cap-h">
+  <div class="wrap">
+    {sec_head("Secondary capabilities", "cap-h", ["Additional capabilities,", "available once we understand your setup."], "Our primary offer is exclusively LinkedIn + Email Outbound. Once we understand your setup, we can also support these capabilities if needed.")}
+    <ul class="svc-grid cap-grid">{cards}</ul>
+    <div class="eng-wrap">{eng}</div>
+  </div>
+</section>'''
+
+
+
+def marquee():
+    items = [
+        ("target", "ICP research"),
+        ("trend", "Signal-based prospecting"),
+        ("linkedin", "LinkedIn outbound"),
+        ("mail", "Email outbound"),
+        ("shield", "Brand Insulation"),
+        ("lock", "No CRM access"),
+        ("building", "Separate neutral brand"),
+        ("server", "Separate outreach domains"),
+        ("eye", "Qualified SQLs"),
+        ("users", "Handoff to Your AEs"),
+    ]
+    row = "".join(f'<span>{icon(i, 16)}{t}</span>' for i, t in items)
+    hidden = row.replace("<span>", '<span aria-hidden="true">')
+    return f'''<div class="marquee" aria-label="How the insulated SQL engine works"><p class="marquee-label">Built for growth-stage &amp; enterprise B2B sales teams</p>
+<div class="marquee-track">{row}{hidden}</div></div>'''
+
+
+
 def build_home():
     hero = f'''<section class="hero" aria-labelledby="hero-h">
   <div class="wrap hero-grid">
@@ -806,21 +855,24 @@ def build_home():
       {hero_h1()}
       <p class="lead hero-sub">{C.HERO_SUB}</p>
       <div class="cta-row">{cta("hero")}{cta_secondary("hero-secondary", cls="btn btn-text", on_home=True)}</div>
-      {micro_trust(compact=True)}
+      {micro_trust()}
     </div>
     {hero_os()}
   </div>
+  <div class="wrap">{marquee()}</div>
 </section>'''
     faq = C.faq_items(C.home_faq(CFG))
     body = f'''{hero}
 {proof_bar()}
 {problem_section()}
 {home_how_section()}
+{cta_block("after-process", "Add qualified pipeline without exposing your brand or adding SDRs.", f"Start with a {CFG.get('AUDIT_MINUTES') or 20}-minute audit of your ICP, SDR coverage, and AE capacity.", on_home=True)}
 {home_get_section()}
 {home_who_section()}
 {results_section(home=True)}
+{additional_capabilities_section()}
 {faq_section(faq)}
-{booking_section("home-form", lead=C.BOOKING_LEAD)}'''
+{booking_section("home-form")}'''
     write("/", "Enterprise AE Pipeline Without Brand Risk | Tagthose GTM",
           "Additional LinkedIn and email outbound pipeline under a separate neutral brand—qualified SQLs passed directly to your AEs with zero CRM access.",
           body, ld=[faq_ld(faq)], og="home", has_form=True)
