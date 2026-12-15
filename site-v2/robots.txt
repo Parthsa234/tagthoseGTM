@@ -1,5 +1,6 @@
 User-agent: *
 Allow: /
 Disallow: /lp/
+Disallow: /for/
 
 Sitemap: https://tagthosegtm.vercel.app/sitemap.xml

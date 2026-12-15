@@ -9,11 +9,11 @@ def icon(name, size=20, sw=1.8, cls=""):
 
 
 HERO_STAGES = [
-    ("target", "ICP Research", "industries · company size · decision-makers"),
-    ("trend", "Signal-Based Prospecting", "expansion · hiring · leadership · launches"),
-    ("mail", "LinkedIn + Email Outreach", "separate neutral brand · isolated domains"),
-    ("eye", "Qualified SQLs", "evaluated vs ICP · genuine opportunities"),
-    ("users", "Handoff to Your AEs", "AEs call · book · close"),
+    ("target", "ICP research", "Accounts and decision-makers"),
+    ("trend", "Buying signals", "Hiring, expansion, new leaders"),
+    ("mail", "LinkedIn + email outreach", "Neutral brand, separate domains"),
+    ("eye", "SQL qualification", "Checked against your ICP"),
+    ("users", "Handed to your AE", "Your AE calls, books, closes"),
 ]
 
 
@@ -80,27 +80,18 @@ def sol_viz(kind):
 
 
 def hero_os():
+    """Calm, one-column engine view: 5 stages + one result card. No truncated text, no looping motion."""
     rows = "".join(
         f'<li class="stage"><span class="node">{icon(i, 16)}</span><span><span class="stage-name">{n}</span>'
         f'<span class="stage-meta">{m}</span></span><span class="chip">Queued</span></li>' for i, n, m in HERO_STAGES)
-    bars = "".join(f'<span>{n}<i style="--w:{w}%"></i></span>' for n, w in [("expansion", 92), ("hiring", 74), ("leadership", 58)])
-    return f'''<div class="hero-visual" role="img" aria-label="Illustrative workflow of Tagthose GTM: ICP Research, Signal-Based Prospecting, LinkedIn and Email Outreach, Qualified SQLs, and Handoff to Your AEs.">
-  <div class="float f1" aria-hidden="true"><span class="ic">{icon("lock", 13, 2.2)}</span>No CRM or internal data access</div>
-  <div class="float f2" aria-hidden="true"><span class="ic">{icon("users", 13, 2.2)}</span>Qualified SQLs → Handoff to Your AEs</div>
+    return f'''<div class="hero-visual" role="img" aria-label="Illustrative workflow: ICP research, buying signals, LinkedIn and email outreach under a neutral brand, SQL qualification, then handed to your AE.">
   <div class="os-win" aria-hidden="true">
-    <div class="os-bar"><span class="os-dots"><i></i><i></i><i></i></span><span class="os-title">tagthose / enterprise-gtm</span><span class="live">Insulated</span></div>
-    <div class="os-body">
-      <div class="os-main"><span class="pipe-flow"></span><ol class="pipe">{rows}</ol></div>
-      <div class="os-side">
-        <div class="mini"><div class="k"><span>icp.signals</span><span>no CRM data</span></div><div class="bars">{bars}</div></div>
-        <div class="mini"><div class="k"><span>sql.qualification</span><span>sample</span></div>
-          <div class="reply"><div class="r"><span>“Open to exploring this next week”</span><b class="y">Qualified SQL</b></div>
-          <div class="r"><span>“Looping in our VP of Ops”</span><b class="y">Referral</b></div>
-          <div class="r"><span>“Revisit next quarter”</span><b class="n">Not now</b></div></div></div>
-        <div class="mini"><div class="k"><span>current.stage</span></div><div class="v" id="os-log">Researching target industries &amp; decision-makers</div></div>
-      </div>
+    <div class="os-bar"><span class="os-dots"><i></i><i></i><i></i></span><span class="os-title">Outbound lane · neutral brand</span><span class="live">No CRM access</span></div>
+    <div class="os-main"><ol class="pipe">{rows}</ol></div>
+    <div class="os-result">
+      <p class="os-reply">“Open to a call next week. Can you send times?”</p>
+      <p class="os-out"><span class="tag-sql">Qualified SQL</span><span>Handed to your AE with full context</span></p>
     </div>
-    <div class="os-foot"><span>Operation: <b>Separate neutral brand</b></span><span>Final stage: <b>Handoff to Your AEs</b></span></div>
   </div>
-  <p class="os-note">Illustrative workflow view</p>
+  <p class="os-note">Illustrative workflow</p>
 </div>'''

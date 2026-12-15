@@ -200,7 +200,7 @@
       "Passing Qualified SQLs directly to your AEs to call, book & close",
       "Cycle complete · AE feedback applied to ICP & signals"
     ];
-    var idx = reduce ? stages.length - 1 : 0;
+    var idx = 0;
     var paint = function () {
       stages.forEach(function (s, i) {
         var chip = $(".chip", s);
@@ -211,9 +211,10 @@
       if (logEl) logEl.textContent = logs[idx] || "";
     };
     paint();
+    // Play through once, then rest on "Complete". Endless loops pull the eye away from the headline.
     if (!reduce && window.matchMedia("(min-width: 821px)").matches) {
-      setInterval(function () { if (document.hidden) return; idx = idx >= stages.length ? 0 : idx + 1; paint(); }, 1700);
-    }
+      var timer = setInterval(function () { if (document.hidden) return; idx++; paint(); if (idx >= stages.length) clearInterval(timer); }, 1100);
+    } else { idx = stages.length; paint(); }
   }
 
   /* =========================================================== architecture tabs (systems page) */
@@ -466,7 +467,24 @@
         form.hidden = true;
         mountBooking(fid, lead);
       };
-      if (!CFG.FORM_ENDPOINT) { if (window.console) console.warn("[tagthose] FORM_ENDPOINT not set: lead not stored."); finish(false); return; }
+      if (!CFG.FORM_ENDPOINT) {
+        // Honest fallback: no webhook means nothing is stored, so never pretend the request went through.
+        track("generate_lead", { form_id: fid, event_id: eventId, lead_fit: lead.fit, company_size: lead.company_size, main_goal: lead.goal, lead_stored: false, fallback: CFG.CONTACT_EMAIL ? "mailto" : "none" });
+        if (CFG.CONTACT_EMAIL) {
+          var bodyLines = ["Hi Tagthose team,", "", "I'd like to book a 20-min pipeline audit.", "",
+            "Name: " + (lead.name || ""), "Work email: " + lead.email, "Company website: " + lead.website,
+            "Role: " + (lead.role || ""), "Company size: " + (lead.company_size || ""), "SDR team: " + (lead.sdr_team || ""),
+            "Focus: " + (goalEl ? goalEl.parentNode.textContent.trim() : ""), "", lead.context || ""];
+          var href = "mailto:" + CFG.CONTACT_EMAIL + "?subject=" + encodeURIComponent("Pipeline audit request: " + (lead.website || lead.email)) +
+            "&body=" + encodeURIComponent(bodyLines.join("\n"));
+          window.location.href = href;
+          show("ok", "<strong>One last step: press send in your email app.</strong> We've written the email for you. " +
+            'If it didn\'t open, <a href="' + href + '">open it here</a> or write to <a href="mailto:' + CFG.CONTACT_EMAIL + '">' + CFG.CONTACT_EMAIL + "</a>.");
+        } else {
+          show("bad", "<strong>Online booking isn't connected yet, so your details were not sent.</strong> Please try again later.");
+        }
+        return;
+      }
       if (submit) { submit.disabled = true; submit.setAttribute("aria-busy", "true"); }
       fetch(CFG.FORM_ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(lead) })
         .then(function (res) { if (!res.ok) throw new Error("HTTP " + res.status); finish(true); })
