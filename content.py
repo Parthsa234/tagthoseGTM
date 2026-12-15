@@ -54,9 +54,9 @@ SECONDARY_CTA = "See how brand insulation works"
 
 # Mandatory three hero value propositions.
 PROMISES = [
-    ("lock", "No CRM or internal data access required", "Outreach operates independently without connecting to your CRM or internal data."),
-    ("shield", "Outreach runs under a separate, neutral brand", "Never in your company's name and never from your primary corporate domain."),
-    ("users", "Qualified leads go directly to your AEs", "Your Account Executives handle calling, booking, and closing."),
+    ("lock", "No access to your CRM or internal data needed", "Outreach operates independently without connecting to your CRM or internal data."),
+    ("shield", "Outreach runs under a separate, neutral brand, never in your company's name", "Never from your primary corporate domain or your leadership profiles."),
+    ("users", "Qualified leads go straight to your AEs to call, book and close", "Your Account Executives own the conversation from the first call."),
 ]
 
 # ---------------------------------------------------------------- homepage: core offer (ONLY LinkedIn + Email)

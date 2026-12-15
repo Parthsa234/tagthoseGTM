@@ -567,7 +567,7 @@ def reviews_section():
   <div class="rep-grid">{rcards}</div>
 </div>'''
     head = sec_head("Reviews", "reviews-h", ["Client reviews &amp;", "verified buyer notes."],
-                    "Written client reviews from our outbound delivery portfolio (SparqLabs / Tagthose GTM), alongside verified prospect replies from live campaigns.")
+                    "Written client reviews from our outbound delivery portfolio, alongside verified prospect replies from live campaigns.")
     return f'''<section class="section" id="reviews" aria-labelledby="reviews-h">
   <div class="wrap">{head}{tm_html}{rep_html}</div>
 </section>'''
@@ -1098,13 +1098,117 @@ def build_lp(slug, lp):
     write("/lp/" + slug, lp["title"], lp["desc"], body, noindex=True, lp=lp["cta"], og="lp-" + slug, ld=[faq_ld(faq)] if faq else None, has_form=True)
 
 
+
+# ============================================================ private account pages (/for/<slug>)
+import accounts as A
+
+
+def _money(n):
+    return f"${n:,.0f}"
+
+
+def account_roi(o):
+    """Return (rows, summary) for the offer table. All arithmetic lives here."""
+    fee = A.FEE_PER_MONTH * A.MONTHS
+    sq = o["sqls"]
+    held = round(sq * A.SHOW_RATE)
+    rows = [("Fee", f"{_money(A.FEE_PER_MONTH)}/month × {A.MONTHS} months = {_money(fee)}"),
+            (f"Minimum commitment", f"{sq} {o['unit']} in 90 days"),
+            (f"Held meetings (~{int(A.SHOW_RATE*100)}% show rate)", f"~{held}")]
+    summary = ""
+    if o.get("acv"):
+        exp = sq * A.SHOW_RATE * A.CLOSE_RATE
+        lo, hi = int(exp), int(exp) + (0 if exp == int(exp) else 1)
+        rows.append((f"Closed-won (~{int(A.CLOSE_RATE*100)}% of held meetings)", f"{lo}–{hi} new clients"))
+        rows.append((o["acv_label"], _money(o["acv"])))
+        v_lo, v_hi = lo * o["acv"], hi * o["acv"]
+        rows.append((o["value_label"], f"{_money(v_lo)}–{_money(v_hi)}  ({v_lo/fee:.1f}x–{v_hi/fee:.1f}x the fee)"))
+        if o.get("ltv_years"):
+            y = o["ltv_years"]
+            l_lo, l_hi = v_lo * y, v_hi * y
+            rows.append((f"{y}-year client value", f"{_money(l_lo)}–{_money(l_hi)}  ({l_lo/fee:.1f}x–{l_hi/fee:.1f}x the fee)"))
+    return rows, fee
+
+
+def build_account(slug, a):
+    o = a["offer"]
+    rows, fee = account_roi(o)
+    src = a["sources"]
+
+    def cite(i):
+        n, (label, href) = i + 1, src[i]
+        return f'<a class="acct-cite" href="{e(href)}" target="_blank" rel="noopener" title="{e(label)}">[{n}]</a>'
+
+    studied = "".join(f'<li class="reveal">{e(t)} {cite(i)}</li>' for t, i in a["studied"])
+    today = "".join(f"<li>{e(t)}</li>" for t in a["today"])
+    signals = "".join(f'<li class="card reveal"><h3 class="h4">{e(n)}</h3><p>{e(d)}</p></li>' for n, d in a["signals"])
+    angles = "".join(f'<tr><th scope="row"><span class="acct-ch">{e(ch)}</span>{e(n)}</th><td>{e(d)}</td></tr>' for ch, n, d in a["angles"])
+    handoff = "".join(f'<li class="reveal"><span class="acct-step">{i+1}</span><p>{e(t)}</p></li>' for i, t in enumerate(a["handoff"]))
+    roi = "".join(f'<tr><th scope="row">{e(k)}</th><td>{e(v)}</td></tr>' for k, v in rows)
+    method = f'<p class="acct-small">How we estimated it: {e(o["method"])}</p>' if o.get("method") else ""
+    extra = f'<p class="acct-extra">{e(o["extra"])}</p>' if o.get("extra") else ""
+    team = "".join(f'<li class="card reveal"><span class="acct-avatar" aria-hidden="true">{e(n[0])}</span><div><h3 class="h4">{e(n)}</h3><p class="acct-role">{e(r)}</p><p>{e(d)}</p></div></li>' for n, r, d in A.TEAM)
+    cases = {c["id"]: c for c in PROOF.get("case_studies") or []}
+    proof = ""
+    for cid in a["proof_ids"]:
+        c = cases.get(cid)
+        if not c:
+            continue
+        res = "".join(f'<li><b>{e(r["value"])}</b><span>{e(r["label"])}</span></li>' for r in c["results"])
+        proof += f'<article class="card cs-card reveal"><p class="case-ind">{e(c["industry"])}</p><h3 class="h3">{e(c["client"])}</h3><p class="cs-ch">{e(c["challenge"])}</p><ul class="cs-metrics">{res}</ul></article>'
+    sources = "".join(f'<li><a href="{e(h)}" target="_blank" rel="noopener">{e(l)}</a></li>' for l, h in src)
+    fid = "acct-form"
+    proof_sec = (f'<section class="section alt" aria-labelledby="pf-h"><div class="wrap">' + sec_head("07 · Proof", "pf-h", ["Outbound we have run before."]) + f'<div class="acct-proof">{proof}</div></div></section>') if proof else ""
+    summary = f'{_money(A.FEE_PER_MONTH)}/month · {A.MONTHS}-month sprint · minimum {o["sqls"]} {o["unit"]}'
+    body = f'''<section class="acct-hero" aria-labelledby="acct-h">
+  <div class="wrap">
+    <span class="acct-for">{icon("file", 15)}{e(a["prepared_for"])}</span>
+    <h1 class="h1 acct-h1" id="acct-h">{e(a["h1"])}</h1>
+    <p class="lead">{e(a["lead"])}</p>
+    <div class="cta-row"><a class="btn btn-primary" href="#book" data-cta="acct-hero" data-cta-label="Book a 20-min call">Book a 20-min call{ARR}</a><a class="btn btn-ghost" href="#plan">See the plan</a></div>
+    <ul class="acct-chips"><li>{icon("lock", 15)}No CRM or data access</li><li>{icon("shield", 15)}Separate, neutral brand</li><li>{icon("users", 15)}SQLs straight to your AEs</li><li>{icon("calendar", 15)}{e(summary)}</li></ul>
+  </div>
+</section>
+<section class="section" aria-labelledby="st-h"><div class="wrap acct-two">
+  <div>{sec_head("01 · What we studied", "st-h", [f"What we studied about {a['name']}."])}<ol class="acct-facts">{studied}</ol></div>
+  <div class="card acct-today reveal"><span class="eyebrow">02 · What you're probably doing today</span><h2 class="h3">We may be wrong, so correct us on the call.</h2><ul class="ticks-plain">{today}</ul></div>
+</div></section>
+<section class="section alt" id="plan" aria-labelledby="plan-h"><div class="wrap">
+  {sec_head("03 · Exactly what we'd run", "plan-h", ["The 90-day plan.", "LinkedIn + email, nothing else."])}
+  <div class="acct-two"><div class="reveal"><h3 class="h3">Who we go after</h3>{ticks(a["icp"])}</div>
+  <div class="reveal"><h3 class="h3">How it sits beside your team</h3>{ticks(a["alongside"])}</div></div>
+  <h3 class="h3 acct-sub">Buying signals we track</h3><ul class="acct-grid">{signals}</ul>
+  <h3 class="h3 acct-sub">Message angles</h3><div class="acct-table reveal"><table><tbody>{angles}</tbody></table></div>
+  <p class="acct-small">{e(a["language_note"])}</p>
+</div></section>
+<section class="section" aria-labelledby="ho-h"><div class="wrap">
+  {sec_head("04 · What your team gets", "ho-h", ["How each lead reaches you."])}
+  <ol class="acct-steps">{handoff}</ol>
+</div></section>
+<section class="section alt" aria-labelledby="of-h"><div class="wrap acct-two">
+  <div>{sec_head("05 · The offer", "of-h", ["3 months.", "Priced against what it returns."])}<p class="lead">Conservative math, using a {int(A.CLOSE_RATE*100)}% close rate on held meetings. Plug in your real numbers on the call and we will redo it with you.</p></div>
+  <div class="card acct-roi reveal"><table><tbody>{roi}</tbody></table>{extra}{method}</div>
+</div></section>
+<section class="section" aria-labelledby="tm-h"><div class="wrap">
+  {sec_head("06 · Who runs it", "tm-h", ["Two people, accountable to you."])}
+  <ul class="acct-team">{team}</ul>
+</div></section>
+{proof_sec}
+<section class="section tight" aria-labelledby="src-h"><div class="wrap"><h2 class="h4" id="src-h">Sources we read</h2><ol class="acct-sources">{sources}</ol></div></section>
+<section class="section alt" id="book" aria-labelledby="bk-h"><div class="wrap acct-two">
+  <div>{sec_head("Next step", "bk-h", ["15–20 minutes.", "We walk your sales lead through it."])}<p class="lead">Tell us who should be on the call. We will bring this plan and redo the math with your real numbers.</p></div>
+  <div class="lp-form-card">{lead_form(fid, step1_only=True, submit_label="Book a 20-min call")}</div>
+</div></section>'''
+    write("/for/" + slug, a["title"], a["desc"], body, noindex=True, lp="Book a 20-min call", og="home", has_form=True)
+
+
 # ============================================================ meta files
 def build_meta():
     urls = "".join(f"  <url><loc>{url(p)}</loc></url>\n" for p, idx, _ in PAGES if idx)
     with open(os.path.join(OUT, "sitemap.xml"), "w", encoding="utf-8") as f:
         f.write(f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n{urls}</urlset>\n')
     with open(os.path.join(OUT, "robots.txt"), "w", encoding="utf-8") as f:
-        f.write(f"User-agent: *\nAllow: /\nDisallow: /lp/\n\nSitemap: {url('/sitemap.xml')}\n")
+        f.write(f"User-agent: *\nAllow: /\nDisallow: /lp/\nDisallow: /for/\n\nSitemap: {url('/sitemap.xml')}\n")
     with open(os.path.join(OUT, "favicon.svg"), "w", encoding="utf-8") as f:
         f.write(MARK.replace('<svg ', '<svg xmlns="http://www.w3.org/2000/svg" ').replace(' aria-hidden="true"', ''))
     redirects = [
@@ -1114,7 +1218,8 @@ def build_meta():
     vercel = {"$schema": "https://openapi.vercel.sh/vercel.json", "cleanUrls": True, "trailingSlash": False,
               "redirects": redirects,
               "headers": [{"source": "/assets/fonts/(.*)", "headers": [{"key": "Cache-Control", "value": "public, max-age=31536000, immutable"}]},
-                          {"source": "/lp/(.*)", "headers": [{"key": "X-Robots-Tag", "value": "noindex"}]}]}
+                          {"source": "/lp/(.*)", "headers": [{"key": "X-Robots-Tag", "value": "noindex"}]},
+                          {"source": "/for/(.*)", "headers": [{"key": "X-Robots-Tag", "value": "noindex"}]}]}
     with open(os.path.join(OUT, "vercel.json"), "w", encoding="utf-8") as f:
         json.dump(vercel, f, indent=2)
         f.write("\n")
@@ -1179,6 +1284,8 @@ if __name__ == "__main__":
     build_404()
     for slug, lp in C.LPS.items():
         build_lp(slug, lp)
+    for slug, a in A.ACCOUNTS.items():
+        build_account(slug, a)
     build_meta()
     os.makedirs(os.path.join(ROOT, "tools"), exist_ok=True)
     with open(os.path.join(ROOT, "tools/og-manifest.json"), "w", encoding="utf-8") as f:
